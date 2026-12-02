@@ -65,8 +65,10 @@ that reads the participants of the dataspace from a registry. The node whose `na
 
 Every `edc.catalog.cache.execution.period.seconds`, the crawlers request the catalog of every target node of every
 active participant context with DSP catalog requests, page by page, including the catalogs linked from it, and replace
-the node's entry in the cache. A node that can't be reached is retried, then left out until the next run; its previous
-entry is removed at the start of the next run.
+the node's entry in the cache. The crawlers follow the `next` links of the provider's responses (see [Catalog
+Pagination](../control-plane/_index.md#catalog-pagination)), and request pages of 100 datasets by offset from providers
+that don't send them. A node that can't be reached is retried, then left out until the next run; its previous entry is
+removed at the start of the next run.
 
 | Setting | Default | Description |
 |---|---|---|

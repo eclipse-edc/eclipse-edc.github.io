@@ -1285,6 +1285,9 @@ payload for filtering the datasets:
 }
 ```
 
+To get the following pages of the catalog, use the `paginationQuery` property, see
+[Catalog Pagination](../../../for-adopters/control-plane/_index.md#catalog-pagination).
+
 Entities are backed by [stores](../../runtime/service-layers.md#51-in-memory-stores) for doing CRUD operations. For each entity
 there is an associated store interface (SPI). Most of the stores SPI have a `query` like method which takes a
 `QuerySpec` type as input and returns the matched entities in a collection. Individual implementations are then
