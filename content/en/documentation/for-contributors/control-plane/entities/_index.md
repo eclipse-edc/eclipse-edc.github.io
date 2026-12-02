@@ -651,6 +651,11 @@ register several overloads of the same function name.
 > context — implementations should be null- and shape-safe and return "no match" rather than throwing on
 > unexpected input.
 
+The names of the functions declared by the enabled cel-java extension libraries (`strings`, `bindings`, `sets`, see
+[Extension libraries](../../../for-adopters/control-plane/policy-engine/cel/_index.md#extension-libraries)) are
+reserved: registering a function with one of those names (e.g. `split` or `sets.contains`) throws, so the runtime
+fails at boot instead of at the first evaluation.
+
 ## 3. Contract definitions
 
 Contract definitions are how [assets](#1-assets) and [policies](#2-policies) are linked together. It is EDC's way of

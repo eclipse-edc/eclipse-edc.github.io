@@ -14,6 +14,7 @@ weight: 20
     * [Creating an expression](#creating-an-expression)
     * [Testing an expression](#testing-an-expression)
   * [The evaluation context](#the-evaluation-context)
+  * [Extension libraries](#extension-libraries)
   * [Verifiable Credential helper functions](#verifiable-credential-helper-functions)
     * [The credential shape](#the-credential-shape)
     * [Available functions](#available-functions)
@@ -221,6 +222,66 @@ _In CEL, reading a map key that is absent aborts evaluation with an error — it
 raw map access with the `has()` macro, or prefer the Verifiable Credential helper functions below, which are
 written to return "no match" instead of erroring on missing data._
 
+## Extension libraries
+
+On top of the standard CEL functions and macros, three of the
+[cel-java extension libraries](https://github.com/google/cel-java/tree/main/extensions/src/main/java/dev/cel/extensions)
+are enabled. They are side-effect free and replace hand-written regexes and nested macros for generic string and list
+handling.
+
+| Library    | Adds                                                                                                                                                                       |
+|------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `strings`  | `charAt`, `format`, `indexOf`, `join`, `lastIndexOf`, `lowerAscii`, `replace`, `reverse`, `split`, `strings.quote`, `substring`, `trim`, `upperAscii`                      |
+| `bindings` | the `cel.bind(name, init, expr)` macro: evaluates `init` once and makes it available as `name` in `expr`                                                                 |
+| `sets`     | `sets.contains(a, b)` (`a` contains every element of `b`), `sets.intersects(a, b)` (at least one element in common), `sets.equivalent(a, b)` (same elements, in any order) |
+
+### `strings`
+
+A right operand given as a comma-separated list, e.g. `"gold, silver"`:
+
+```
+this.rightOperand.split(',').exists(l, l.trim() == ctx.agent.claims.vc.withType('MembershipCredential').claim('level'))
+```
+
+A case-insensitive comparison:
+
+```
+this.rightOperand.lowerAscii() == ctx.agent.claims.vc.withType('MembershipCredential').claim('level').lowerAscii()
+```
+
+Part of a structured identifier, e.g. the domain of a `did:web`:
+
+```
+ctx.agent.id.split(':')[2].endsWith('.example.com')
+```
+
+### `bindings`
+
+Name an intermediate value instead of writing (and evaluating) it twice:
+
+```
+cel.bind(membership, ctx.agent.claims.vc.valid().withType('MembershipCredential'),
+    membership.hasClaim('memberOf', 'Catena-X') && membership.hasClaim('status', 'active'))
+```
+
+### `sets`
+
+The `sets` functions fit the ODRL `isAnyOf`, `isAllOf` and `isNoneOf` operators, whose right operand is a list:
+
+```
+sets.intersects(ctx.agent.claims.vc.withType('MembershipCredential').claims('role'), this.rightOperand)
+```
+
+### All together
+
+One expression that supports both `isAnyOf` and `isAllOf` with a comma-separated right operand:
+
+```
+cel.bind(roles, ctx.agent.claims.vc.valid().withType('MembershipCredential').claims('role'),
+  cel.bind(wanted, this.rightOperand.split(',').map(r, r.trim()),
+    this.odrlOperator == 'isAllOf' ? sets.contains(roles, wanted) : sets.intersects(roles, wanted)))
+```
+
 ## Verifiable Credential helper functions
 
 When using [Decentralized Claims (DCP)](../../../identity-hub/_index.md), the counterparty's verified credentials are
@@ -362,4 +423,5 @@ participant context, e.g. `ctx.partners.byIdentity(ctx.agent.id).inGroup('gold')
 The Verifiable Credential helpers are themselves custom functions registered by the `decentralized-claims-cel`
 extension — you can add your own the same way. This is a developer task; see the
 [contributor documentation](../../../../for-contributors/control-plane/entities/_index.md#27-common-expression-language-cel-policy-functions)
-for how to implement and register a `CelFunction`.
+for how to implement and register a `CelFunction`. The names of the functions added by the
+[extension libraries](#extension-libraries) are reserved: a custom function cannot reuse them.
