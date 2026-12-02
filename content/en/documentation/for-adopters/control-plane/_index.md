@@ -14,6 +14,7 @@ weight: 30
     * [Contract Definitions](#contract-definitions)
   * [Catalog Generation](#catalog-generation)
     * [Designing for Optimal Catalog Performance](#designing-for-optimal-catalog-performance)
+    * [Catalog Pagination](#catalog-pagination)
   * [Contract Negotiations](#contract-negotiations)
     * [Retiring Contract Agreements](#retiring-contract-agreements)
     * [Working with Asynchronous Messaging and Events](#working-with-asynchronous-messaging-and-events)
@@ -328,6 +329,38 @@ The control plane first retrieves contract definitions and evaluates their acces
 ### Designing for Optimal Catalog Performance
 
 Careful consideration needs to be taken when designing contract definitions, particularly the level of granularity at which they operate. When a catalog request is made, The access and contract policies of all contract definitions are evaluated, and the passing ones are selected. The asset selector queries are then run from the resulting set. To optimize catalog generation, contract definitions should select groups of assets rather than correspond in a 1:1 relationship with an asset. In other words, limit contract definitions to a reasonable number and use them as a mechanism to filter groups of assets. Adding custom asset properties that serve as selection labels is an easy way to do this.
+
+### Catalog Pagination
+
+The catalog is returned in pages. The consumer chooses the page with the `filter` of the DSP catalog request (offset and limit; without it, the first 50 datasets), and the datasets are returned by ascending id. When a page is full, the response has a `Link` header with `rel="next"`, which continues after the last dataset of the page. Following that link costs the provider about as much as the first page, while requesting a page by offset makes it go through all the datasets before the offset again: consumers that walk the whole catalog should follow the `next` links. A page requested by offset, other than the first one, also has a `rel="prev"` link. The EDC catalog crawler of the [Federated Catalog](../federated-catalog/_index.md) follows the `next` links.
+
+The catalog request of the Management API returns the provider's catalog as it is, and the queries of the provider's `next` and `prev` links in the `Edc-Pagination-Next` and `Edc-Pagination-Prev` response headers, when the provider sent them. To get the next page, send the same request again with the value of the `Edc-Pagination-Next` header in the `paginationQuery` property, until a response has no `Edc-Pagination-Next` header. The `querySpec` is sent to the provider together with the `paginationQuery`, so keep it as it is. `Edc-Pagination-Prev` works the same way to go back one page. The value is opaque, and its content is up to the provider: pass it as received.
+
+```json
+{
+  "@context": [
+    "https://w3id.org/edc/connector/management/v2"
+  ],
+  "@type": "CatalogRequest",
+  "counterPartyAddress": "http://provider/api/dsp",
+  "protocol": "dataspace-protocol-http:2025-1",
+  "counterPartyId": "providerId",
+  "querySpec": {
+    "limit": 100
+  },
+  "paginationQuery": "<value of the Edc-Pagination-Next header of the previous response>"
+}
+```
+
+The headers are listed in `Access-Control-Expose-Headers`, so browser clients can read them.
+
+A provider can cap the page size:
+
+| Setting | Default | Description |
+|---|---|---|
+| `edc.dsp.catalog.limit.max` | not set (no maximum) | maximum number of datasets in a page: a request with a greater limit gets this many datasets, and a `next` link to the following ones |
+
+Every dataset of a page is built and serialized in memory, so the cap bounds the cost of a single catalog request. Consumers that follow the `next` links still get the whole catalog. Consumers that page by offset and stop at the first page that is not full get only part of it when the cap is lower than their page size, e.g. catalog crawlers of EDC versions that did not follow the `next` links yet (pages of 100), or Management API clients that page by offset instead of following the `Edc-Pagination-Next` header.
 
 ## Contract Negotiations
 
