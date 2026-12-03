@@ -9,6 +9,8 @@ weight: 5
   * [Single and multi-participant runtimes](#single-and-multi-participant-runtimes)
   * [Managing participant contexts](#managing-participant-contexts)
     * [Lifecycle](#lifecycle)
+    * [Deleting a participant context](#deleting-a-participant-context)
+    * [Decommissioning a participant context](#decommissioning-a-participant-context)
   * [Resources of a participant context](#resources-of-a-participant-context)
   * [Dataspace Protocol endpoints](#dataspace-protocol-endpoints)
   * [Participant context configuration](#participant-context-configuration)
@@ -16,6 +18,7 @@ weight: 5
     * [Private entries](#private-entries)
     * [Validation](#validation)
     * [Configuration keys](#configuration-keys)
+    * [Vault partitions](#vault-partitions)
   * [Related](#related)
 <!-- TOC -->
 
@@ -89,6 +92,81 @@ A participant context is `CREATED` when it is created, and can be moved to `ACTI
 Deactivating a participant context doesn't terminate its running contract negotiations and transfer processes: they
 continue, but the counter-parties can't reach the participant until it is activated again.
 
+Deactivating is the way to suspend a participant context: it keeps its data and can be activated
+again. Deleting it is a decommissioning step that the operator prepares, see below.
+
+### Deleting a participant context
+
+Deleting a participant context doesn't delete its data, and EDC doesn't delete it in any other way: whether agreements
+are archived, kept for legal reasons or deleted depends on the deployment. Instead,
+`DELETE /v5/participants/{participantContextId}` is rejected with `409 Conflict` as long as the participant context
+still has data, whatever its state, and the error lists the kinds of data that are left:
+
+```json
+[
+  {
+    "message": "Participant context acme still has data, delete it first: config, assets, contractagreements",
+    "type": "ObjectConflict"
+  }
+]
+```
+
+Otherwise a participant context created later with the same id would find the data of the deleted one: its
+configuration (identity, STS client, vault partition, callbacks), its assets, agreements and transfer processes.
+
+The kinds of data checked by the control plane, and how to remove them:
+
+| Kind of data | How to remove it |
+|---|---|
+| `config` | `DELETE /v5/participants/{participantContextId}/config` |
+| `assets`, `policydefinitions`, `contractdefinitions`, `partners`, `partnergroups` | their `DELETE` endpoint, e.g. `DELETE /v5/participants/{participantContextId}/assets/{assetId}` |
+| `dataplanes` | `DELETE /v5/participants/{participantContextId}/dataplanes/{dataplaneId}` |
+| `contractnegotiations` | `DELETE /v5/participants/{participantContextId}/contractnegotiations/{id}`, only for a negotiation terminated without an agreement; the others in the database |
+| `contractagreements`, `transferprocesses` | in the database: they have no delete operation |
+
+So a participant context that has agreed a contract can't be deleted through the Management API alone: this is
+intended. Extensions register checks for the data they add (`ParticipantResourceCheck`). Data shared by all the
+participant contexts of the runtime, e.g. CEL expressions, dataspace profiles and DCP scopes, isn't checked, nor is the
+data of the federated catalog yet.
+
+Some data of a participant context is held outside the stores of the runtime, and can't be checked:
+
+- secrets in its vault partition, e.g. the data address of a transfer process
+  (`transfer-process-<transferProcessId>-data-address`);
+- data flows on data planes of other runtimes.
+
+Don't reuse the id of a deleted participant context.
+
+Runtimes that implement their own cleanup strategy can turn the checks off with
+`edc.participants.deletion.checks.enabled=false`: the participant context is then deleted with its data left. Every
+deletion publishes a `ParticipantContextDeleted` event, in the transaction of the deletion: an extension can subscribe
+to it, and a synchronous subscriber (`EventRouter.registerSync`) can delete the data in the same transaction. If the
+subscriber fails, the deletion is rolled back.
+
+### Decommissioning a participant context
+
+1. **Deactivate it** (`POST /v5/participants/{participantContextId}/deactivate`). Its DSP endpoints answer `404` and
+   its own tokens are rejected, so no new data is created while it is cleaned up. The checks are not atomic with the
+   deletion, so skipping this step leaves a window in which data can be created.
+2. **Finish its processes.** Wait for the running negotiations and transfer processes to end, or terminate them
+   (`POST …/contractnegotiations/{id}/terminate`, `POST …/transferprocesses/{id}/terminate`) with an admin token.
+3. **Delete its configuration and the data that has a delete operation**, see the table above. Delete the contract
+   definitions before the policy definitions they use: a policy definition used by a contract definition can't be
+   deleted.
+4. **Archive and remove its agreements, negotiations and transfer processes** in the database, after archiving what has
+   to be kept:
+   - transfer processes: `edc_transfer_process` rows with its `participant_context_id`, and the rows that refer to
+     them, e.g. their policy monitor entries (`edc_policy_monitor`, keyed by the transfer process id);
+   - negotiations: `edc_contract_negotiation` rows with its `participant_context_id`;
+   - agreements: `edc_contract_agreement` rows with its `agr_participant_context_id`, after the negotiations, which
+     refer to them;
+   - the vault secrets of its transfer processes, in its vault partition.
+
+   Then delete the assets that couldn't be deleted in step 3: an asset referenced by an agreement or an ongoing
+   negotiation can't be deleted.
+5. **Delete the participant context** (`DELETE /v5/participants/{participantContextId}`). If data is left, the error
+   lists its kinds.
+
 ## Resources of a participant context
 
 Every resource belongs to one participant context and is identified by the participant context id and its own id: two
@@ -124,6 +202,10 @@ The configuration API requires the `management-api:admin` scope:
 | Change some entries | `PATCH /v5/participants/{participantContextId}/config` |
 | Read the configuration | `GET /v5/participants/{participantContextId}/config` |
 | Check the configuration | `GET /v5/participants/{participantContextId}/config/validation` |
+| Delete the configuration | `DELETE /v5/participants/{participantContextId}/config` |
+
+The configuration can be deleted even when its participant context doesn't exist anymore, e.g. the configuration left
+behind by a participant context deleted with an earlier version of EDC.
 
 ```json
 {
@@ -204,4 +286,5 @@ With a static Vault token, all partitions share the runtime's access.
 - [Dataspace Profiles](../dataspace-profiles/_index.md): the protocols and identity settings a participant uses.
 - Decision records: [participant context](https://github.com/eclipse-edc/Connector/tree/main/docs/developer/decision-records/2025-08-26-participant-context),
   [participant context configuration](https://github.com/eclipse-edc/Connector/tree/main/docs/developer/decision-records/2025-10-15-participant-context-config),
-  [per-participant resource ids](https://github.com/eclipse-edc/Connector/tree/main/docs/developer/decision-records/2026-09-22-per-participant-resource-ids).
+  [per-participant resource ids](https://github.com/eclipse-edc/Connector/tree/main/docs/developer/decision-records/2026-09-22-per-participant-resource-ids),
+  [participant context deletion](https://github.com/eclipse-edc/Connector/tree/main/docs/developer/decision-records/2026-12-02-participant-context-deletion).
