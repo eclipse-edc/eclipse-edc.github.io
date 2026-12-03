@@ -98,6 +98,11 @@ on the authorization profile a data plane provides when it registers:
   and knows the id of a transfer process can change its state. This fits a deployment in which the control plane and
   its data planes run in the same trusted network. The control plane logs a warning when such a data plane registers.
 
+The client secret of an `oauth2_client_credentials` profile is stored in the vault, in the partition of the data plane's
+participant context, not with the registration in the database. The vault must therefore be available when a data plane
+registers, otherwise the registration fails. Registrations made with earlier versions move their secret to the vault the
+next time the data plane registers.
+
 Expose the Signaling API only on the internal network. Register the data planes with an authorization profile when the
 Signaling API can be reached from outside that network, or when the data planes of several participant contexts share
 it, as in a multi-tenant deployment.

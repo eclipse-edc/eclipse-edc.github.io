@@ -168,7 +168,10 @@ and how it authenticates the data plane's notifications:
 - `oauth2_client_credentials` (`data-plane-signaling-oauth2`): the control plane gets a token with the client credentials
   (`tokenEndpoint`, `clientId`, `clientSecret`) for its signals, and validates the tokens of the notifications against
   `jwksUri` or `jwks`. Without either, the signature of the notifications' tokens is not verified, as allowed by the
-  DPS profiles, and the control plane logs a warning when the data plane registers.
+  DPS profiles, and the control plane logs a warning when the data plane registers. The control plane keeps the
+  `clientSecret` in the vault, in the partition of the data plane's participant context, and stores only its alias
+  (`clientSecretAlias`) with the registration; the secret is deleted from the vault with the data plane. A registration
+  sends the `clientSecret` itself: `clientSecretAlias` is set by the control plane and rejected in a registration.
 - `oauth2_token_exchange` (`data-plane-signaling-oauth2-token-exchange`): the control plane exchanges its workload
   credential (by default the Kubernetes service account token, `edc.dps.oauth2.tokenexchange.subjecttokenpath`) for a
   token at `tokenExchangeEndpoint`, for the `resource` of the profile; the notifications are validated against the
@@ -177,7 +180,10 @@ and how it authenticates the data plane's notifications:
 The registration APIs validate the profile before registering the data plane: the registration is rejected with `400`
 when no `SignalingAuthorization` is registered for the profile type, or when the profile is invalid for its type. An
 extension that adds a profile type checks its profiles in `SignalingAuthorization#validate`, which can also log a
-warning for a profile that is valid but weakens the authorization.
+warning for a profile that is valid but weakens the authorization. If its profiles carry secrets, it moves them out of
+the stored profile in `SignalingAuthorization#prepare` (e.g. into the vault), resolves them in
+`SignalingAuthorization#evaluate(participantContextId, profile)`, and removes them in `SignalingAuthorization#release`
+when the data plane is deleted.
 
 Without an `authorization` object the signals and the notifications are not authenticated. The control plane logs a
 warning when such a data plane registers, see
