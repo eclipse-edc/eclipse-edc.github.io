@@ -27,7 +27,10 @@ implementations:
   [NATS JetStream](https://docs.nats.io/nats-concepts/jetstream) to the replicas of the control plane. There is no polling:
   a step is processed as soon as the previous one is done, and the load is spread over the replicas by NATS.
 
-The task-based state machines are the default of the multi-participant control plane.
+The task-based state machines are the ones of the `controlplane-virtual-base-bom`. Because both implementations can be
+on the classpath, e.g. in the `controlplane-all-in-one` distribution, they are selected through configuration with
+`edc.feature.statemachine`: `task` for the task-based state machines, `polling` (the default) for the poll-based ones
+(see [Selecting features through configuration](../../distributions-deployment-operations/_index.md#selecting-features-through-configuration)).
 
 ## How it works
 
@@ -55,6 +58,18 @@ skipped.
 All three are needed in production: without the NATS BOM, tasks are stored but never executed, and negotiations and
 transfer processes don't progress; the in-memory task store doesn't work with several replicas. The
 `controlplane-virtual-poll-base-bom` uses the poll-based state machines instead, and needs no NATS.
+
+The task-based state machines, including the NATS publishers and subscribers, are only loaded with:
+
+```properties
+edc.feature.statemachine=task
+# the SQL task store, together with all the other SQL stores
+edc.feature.persistence=postgres
+```
+
+Without `edc.feature.statemachine=task`, the task extensions are not loaded: the runtime starts, but negotiations and
+transfer processes don't progress. Without `edc.feature.persistence=postgres`, the in-memory task store is used, even if
+the SQL BOM is on the classpath.
 
 ## Setting up NATS
 
@@ -101,8 +116,10 @@ The subjects of the publishers (`subject-prefix`) must match the subjects of the
 
 ### Authentication
 
-With the module `nats-auth-nkey` (in the NATS BOM), all NATS connections of the runtime authenticate with the NKey whose
-seed is in the file `edc.nats.auth.nkey.seed.path`. Without the setting, the connections are not authenticated.
+With the module `nats-auth-nkey` (in the NATS BOM) and `edc.feature.nats.auth=nkey`, all NATS connections of the runtime
+authenticate with the NKey whose seed is in the file `edc.nats.auth.nkey.seed.path`; the setting is then mandatory.
+Without `edc.feature.nats.auth=nkey`, the connections are not authenticated, and a NATS server that requires
+authentication refuses them.
 
 ## Configuration reference
 
