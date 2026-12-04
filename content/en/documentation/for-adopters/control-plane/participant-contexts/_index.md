@@ -126,8 +126,14 @@ The kinds of data checked by the control plane, and how to remove them:
 
 So a participant context that has agreed a contract can't be deleted through the Management API alone: this is
 intended. Extensions register checks for the data they add (`ParticipantResourceCheck`). Data shared by all the
-participant contexts of the runtime, e.g. CEL expressions, dataspace profiles and DCP scopes, isn't checked, nor is the
-data of the federated catalog yet.
+participant contexts of the runtime, e.g. CEL expressions, dataspace profiles and DCP scopes, isn't checked.
+
+The data of the federated catalog isn't checked either. Its target nodes are registered by the extension that seeds the
+`TargetNodeDirectory`, so that extension removes the nodes of a deleted participant context too, e.g. when it receives
+the `ParticipantContextDeleted` event. The catalogs crawled for a participant context stay in the federated catalog
+cache: the crawler only refreshes the cache of the existing participant contexts that aren't deactivated, and only
+for them it removes the entries of its previous crawl. An extension can remove them with
+`FederatedCatalogCache.expireAll` and then `deleteExpired`.
 
 Some data of a participant context is held outside the stores of the runtime, and can't be checked:
 
