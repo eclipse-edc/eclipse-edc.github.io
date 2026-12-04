@@ -63,4 +63,7 @@ to all of them: a source is measured only if both its own setting and `edc.metri
   e.g. `default,management,protocol,signaling`, or `*` for all of them. Default: `default`. An alias without port
   mapping is ignored with a warning.
 
-The extensions are part of `controlplane-feature-observability-bom`.
+The extensions are part of `controlplane-feature-observability-bom`. They are bound to the feature
+`edc.feature.observability` (see [Extension Model](./runtime/extension-model.md#4-binding-an-extension-to-a-feature)):
+they are only loaded with `edc.feature.observability=true`, and without it no metrics are recorded. Unlike the
+`edc.metrics.*` settings, the feature key does not accept `false`: leave it out to disable the extensions.

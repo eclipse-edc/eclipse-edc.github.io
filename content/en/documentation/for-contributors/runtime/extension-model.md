@@ -7,6 +7,7 @@ weight: 30
 * [1. Extension basics](#1-extension-basics)
 * [2. Autodoc and Metamodel Annotations](#2-autodoc-and-metamodel-annotations)
 * [3. Configuration and best practices](#3-configuration-and-best-practices)
+* [4. Binding an extension to a feature](#4-binding-an-extension-to-a-feature)
 <!-- TOC -->
 
 ## 1. Extension basics
@@ -127,3 +128,60 @@ Best practices when handling configuration:
   `@Setting` annotation.
 - no secrets: configuration is the wrong place to store secrets
 - naming convention: every config value should start with `edc.`
+
+## 4. Binding an extension to a feature
+
+An extension on the classpath is loaded by default. An extension can instead be bound to a _feature_, a capability of
+the runtime for which several implementations may be on the classpath, e.g. the persistence or the vault. Then it is
+only loaded if the runtime configuration selects it. This way, a distribution can contain all major features and
+leave the choice to configuration.
+
+A feature is represented by a configuration key, the _feature key_. By convention, all feature keys start with
+`edc.feature.`. An extension is bound to a feature with the `featureKey` and `featureValue` attributes of `@Extension`:
+
+```java
+@Extension(value = "SQL asset index", featureKey = "edc.feature.persistence", featureValue = "postgres")
+public class SqlAssetIndexServiceExtension implements ServiceExtension {
+    // ...
+}
+```
+
+The rules are:
+
+- an extension that is not bound to a feature is always loaded;
+- an extension that is bound to a feature is loaded if the feature key is configured with exactly its `featureValue`;
+- if the feature key is not configured, the extension is loaded only if it declares `loadAsDefault = true`. This is how
+  the default implementation of a feature is expressed;
+- if a feature key is configured with a value that no extension on the classpath declares, the runtime fails to start,
+  listing the known values. This catches misspelled values, which would otherwise silently select the default. To turn
+  off a feature, leave its key out instead of setting it to `false`;
+- an extension is bound to at most one feature.
+
+The feature keys are evaluated once at boot time, against the runtime configuration (configuration extensions,
+environment variables and system properties). Values stored in the vault or in the configuration of a participant
+context are not considered. The selected value of every feature key, and the extensions skipped because of it, are
+logged at `DEBUG` level.
+
+An extension that is not loaded is removed before the dependency graph is built, so it behaves as if it were not on the
+classpath:
+
+- it is not injected and receives no lifecycle callback (`initialize`, `prepare`, `start`, `shutdown`, `cleanup`);
+- it registers no service, neither through `@Provider` methods nor through `@Provides`;
+- its `@Setting` and `@Configuration` fields are not evaluated, so missing configuration of a feature that is not
+  loaded is not an error.
+
+Services it would have provided are resolved from the remaining extensions or from a
+[default provider](./dependency-injection.md#6-advanced-concepts-default-providers). If neither exists, the runtime reports an unsatisfied dependency.
+An extension that is loaded validates its configuration as usual: there is no fallback to another implementation if
+the selected feature is misconfigured or its infrastructure is not reachable.
+
+Extension classes are still discovered and instantiated by the `ServiceLoader`, before the features are evaluated, so
+their constructors and static initializers must be free of side effects.
+
+Autodoc records the binding of an extension in `edc.json` (`featureKey`, `featureValue`, `loadAsDefault`).
+
+Feature bindings also apply to test runtimes: a test that is meant to run against e.g. PostgreSQL must configure
+`edc.feature.persistence=postgres`, otherwise it runs against the in-memory stores and may still pass.
+
+The features of the Connector are listed in
+[Distributions, Deployment, and Operations](../../for-adopters/distributions-deployment-operations/_index.md#selecting-features-through-configuration).
