@@ -5,7 +5,7 @@
 
 Module `aes-encryption`
 -----------------------
-**Artifact:** org.eclipse.edc:aes-encryption:1.0.0-RC8
+**Artifact:** org.eclipse.edc:aes-encryption:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -35,7 +35,7 @@ _None_
 
 Module `api-core`
 -----------------
-**Artifact:** org.eclipse.edc:api-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:api-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -43,6 +43,21 @@ Module `api-core`
 _None_
 
 ### Extensions
+#### Class: `org.eclipse.edc.api.ApiCoreDefaultServicesExtension`
+**Name:** "ApiCoreDefaultServicesExtension"
+
+**Overview:** No overview provided.
+
+
+### Configuration_None_
+
+#### Provided services
+- `org.eclipse.edc.api.auth.spi.registry.ApiAuthenticationRegistry`
+- `org.eclipse.edc.api.auth.spi.registry.ApiAuthenticationProviderRegistry`
+
+#### Referenced (injected) services
+_None_
+
 #### Class: `org.eclipse.edc.api.ApiCoreExtension`
 **Name:** "API Core"
 
@@ -59,24 +74,9 @@ _None_
 - `org.eclipse.edc.validator.spi.JsonObjectValidatorRegistry` (required)
 - `org.eclipse.edc.spi.query.CriterionOperatorRegistry` (required)
 
-#### Class: `org.eclipse.edc.api.ApiCoreDefaultServicesExtension`
-**Name:** "ApiCoreDefaultServicesExtension"
-
-**Overview:** No overview provided.
-
-
-### Configuration_None_
-
-#### Provided services
-- `org.eclipse.edc.api.auth.spi.registry.ApiAuthenticationRegistry`
-- `org.eclipse.edc.api.auth.spi.registry.ApiAuthenticationProviderRegistry`
-
-#### Referenced (injected) services
-_None_
-
 Module `api-observability`
 --------------------------
-**Artifact:** org.eclipse.edc:api-observability:1.0.0-RC8
+**Artifact:** org.eclipse.edc:api-observability:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -103,7 +103,7 @@ _None_
 
 Module `asset-api`
 ------------------
-**Artifact:** org.eclipse.edc:asset-api:1.0.0-RC8
+**Artifact:** org.eclipse.edc:asset-api:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -133,7 +133,7 @@ _None_
 
 Module `asset-api-v5`
 ---------------------
-**Artifact:** org.eclipse.edc:asset-api-v5:1.0.0-RC8
+**Artifact:** org.eclipse.edc:asset-api-v5:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -163,7 +163,7 @@ _None_
 
 Module `asset-index-sql`
 ------------------------
-**Artifact:** org.eclipse.edc:asset-index-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:asset-index-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -176,6 +176,8 @@ Module `asset-index-sql`
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -197,7 +199,7 @@ Module `asset-index-sql`
 
 Module `auth-configuration`
 ---------------------------
-**Artifact:** org.eclipse.edc:auth-configuration:1.0.0-RC8
+**Artifact:** org.eclipse.edc:auth-configuration:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -229,7 +231,7 @@ _None_
 
 Module `auth-delegated`
 -----------------------
-**Artifact:** org.eclipse.edc:auth-delegated:1.0.0-RC8
+**Artifact:** org.eclipse.edc:auth-delegated:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -267,7 +269,7 @@ _None_
 
 Module `auth-tokenbased`
 ------------------------
-**Artifact:** org.eclipse.edc:auth-tokenbased:1.0.0-RC8
+**Artifact:** org.eclipse.edc:auth-tokenbased:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -297,42 +299,9 @@ _None_
 - `org.eclipse.edc.spi.security.Vault` (required)
 - `org.eclipse.edc.api.auth.spi.registry.ApiAuthenticationProviderRegistry` (required)
 
-Module `boot`
--------------
-**Artifact:** org.eclipse.edc:boot:1.0.0-RC8
-
-**Categories:** _None_
-
-### Extension points
-_None_
-
-### Extensions
-#### Class: `org.eclipse.edc.boot.BootServicesExtension`
-**Name:** "Boot Services"
-
-**Overview:** No overview provided.
-
-
-### Configuration
-
-| Key                | Required | Type     | Default         | Pattern | Min | Max | Description                                                                                                                                                |
-| ------------------ | -------- | -------- | --------------- | ------- | --- | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `edc.runtime.id`   | `*`      | `string` | `<random UUID>` |         |     |     | Configures the runtime id. This should be fully or partly randomized, and need not be stable across restarts. It is recommended to leave this value blank. |
-| `edc.component.id` | `*`      | `string` | `<random UUID>` |         |     |     | Configures this component's ID. This should be a unique, stable and deterministic identifier.                                                              |
-
-#### Provided services
-- `java.time.Clock`
-- `org.eclipse.edc.spi.telemetry.Telemetry`
-- `org.eclipse.edc.spi.system.health.HealthCheckService`
-- `org.eclipse.edc.spi.system.ExecutorInstrumentation`
-- `org.eclipse.edc.spi.security.Vault`
-
-#### Referenced (injected) services
-- `org.eclipse.edc.participantcontext.single.spi.SingleParticipantContextSupplier` (optional)
-
 Module `callback-event-dispatcher`
 ----------------------------------
-**Artifact:** org.eclipse.edc:callback-event-dispatcher:1.0.0-RC8
+**Artifact:** org.eclipse.edc:callback-event-dispatcher:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -380,7 +349,7 @@ _None_
 
 Module `callback-static-endpoint`
 ---------------------------------
-**Artifact:** org.eclipse.edc:callback-static-endpoint:1.0.0-RC8
+**Artifact:** org.eclipse.edc:callback-static-endpoint:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -413,7 +382,7 @@ _None_
 
 Module `catalog-api`
 --------------------
-**Artifact:** org.eclipse.edc:catalog-api:1.0.0-RC8
+**Artifact:** org.eclipse.edc:catalog-api:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -444,7 +413,7 @@ _None_
 
 Module `catalog-api-v5`
 -----------------------
-**Artifact:** org.eclipse.edc:catalog-api-v5:1.0.0-RC8
+**Artifact:** org.eclipse.edc:catalog-api-v5:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -476,7 +445,7 @@ _None_
 
 Module `catalog-crawler-core`
 -----------------------------
-**Artifact:** org.eclipse.edc:catalog-crawler-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:catalog-crawler-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -484,22 +453,6 @@ Module `catalog-crawler-core`
 _None_
 
 ### Extensions
-#### Class: `org.eclipse.edc.catalog.crawler.CatalogCrawlerDefaultServicesExtension`
-**Name:** "CatalogCrawlerDefaultServicesExtension"
-
-**Overview:** No overview provided.
-
-
-### Configuration_None_
-
-#### Provided services
-- `org.eclipse.edc.catalog.spi.FederatedCatalogCache`
-- `org.eclipse.edc.crawler.spi.TargetNodeDirectory`
-- `org.eclipse.edc.catalog.spi.QueryService`
-
-#### Referenced (injected) services
-- `org.eclipse.edc.catalog.spi.FederatedCatalogCache` (required)
-
 #### Class: `org.eclipse.edc.catalog.crawler.CatalogCrawlerCoreExtension`
 **Name:** "Catalog Crawler Core"
 
@@ -532,9 +485,25 @@ _None_
 - `org.eclipse.edc.crawler.spi.TargetNodeFilter` (optional)
 - `org.eclipse.edc.spi.system.health.HealthCheckService` (optional)
 
+#### Class: `org.eclipse.edc.catalog.crawler.CatalogCrawlerDefaultServicesExtension`
+**Name:** "CatalogCrawlerDefaultServicesExtension"
+
+**Overview:** No overview provided.
+
+
+### Configuration_None_
+
+#### Provided services
+- `org.eclipse.edc.catalog.spi.FederatedCatalogCache`
+- `org.eclipse.edc.crawler.spi.TargetNodeDirectory`
+- `org.eclipse.edc.catalog.spi.QueryService`
+
+#### Referenced (injected) services
+- `org.eclipse.edc.catalog.spi.FederatedCatalogCache` (required)
+
 Module `cel-api-v5`
 -------------------
-**Artifact:** org.eclipse.edc:cel-api-v5:1.0.0-RC8
+**Artifact:** org.eclipse.edc:cel-api-v5:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -563,7 +532,7 @@ _None_
 
 Module `cel-core`
 -----------------
-**Artifact:** org.eclipse.edc:cel-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:cel-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -612,7 +581,7 @@ _None_
 
 Module `cel-store-sql`
 ----------------------
-**Artifact:** org.eclipse.edc:cel-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:cel-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -625,6 +594,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -645,7 +616,7 @@ _None_
 
 Module `configuration-filesystem`
 ---------------------------------
-**Artifact:** org.eclipse.edc:configuration-filesystem:1.0.0-RC8
+**Artifact:** org.eclipse.edc:configuration-filesystem:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -674,7 +645,7 @@ _None_
 
 Module `connector-core`
 -----------------------
-**Artifact:** org.eclipse.edc:connector-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:connector-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -682,22 +653,6 @@ Module `connector-core`
 _None_
 
 ### Extensions
-#### Class: `org.eclipse.edc.connector.core.CoreDefaultServicesExtension`
-**Name:** "CoreDefaultServicesExtension"
-
-**Overview:** No overview provided.
-
-
-### Configuration_None_
-
-#### Provided services
-- `org.eclipse.edc.participant.spi.ParticipantIdMapper`
-- `org.eclipse.edc.protocol.spi.DataspaceProfileContextRegistry`
-- `org.eclipse.edc.policy.engine.spi.RuleBindingRegistry`
-
-#### Referenced (injected) services
-_None_
-
 #### Class: `org.eclipse.edc.connector.core.CoreServicesExtension`
 **Name:** "Core Services"
 
@@ -714,6 +669,22 @@ _None_
 #### Referenced (injected) services
 - `org.eclipse.edc.spi.types.TypeManager` (required)
 - `org.eclipse.edc.policy.engine.spi.RuleBindingRegistry` (required)
+
+#### Class: `org.eclipse.edc.connector.core.CoreDefaultServicesExtension`
+**Name:** "CoreDefaultServicesExtension"
+
+**Overview:** No overview provided.
+
+
+### Configuration_None_
+
+#### Provided services
+- `org.eclipse.edc.participant.spi.ParticipantIdMapper`
+- `org.eclipse.edc.protocol.spi.DataspaceProfileContextRegistry`
+- `org.eclipse.edc.policy.engine.spi.RuleBindingRegistry`
+
+#### Referenced (injected) services
+_None_
 
 #### Class: `org.eclipse.edc.connector.core.discovery.DiscoveryServicesExtension`
 **Name:** "Discovery Services"
@@ -747,7 +718,7 @@ _None_
 
 Module `connector-runtime`
 --------------------------
-**Artifact:** org.eclipse.edc:connector-runtime:1.0.0-RC8
+**Artifact:** org.eclipse.edc:connector-runtime:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -769,7 +740,7 @@ _None_
 
 Module `console-monitor`
 ------------------------
-**Artifact:** org.eclipse.edc:console-monitor:1.0.0-RC8
+**Artifact:** org.eclipse.edc:console-monitor:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -793,7 +764,7 @@ _None_
 
 Module `contract-agreement-api`
 -------------------------------
-**Artifact:** org.eclipse.edc:contract-agreement-api:1.0.0-RC8
+**Artifact:** org.eclipse.edc:contract-agreement-api:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -822,7 +793,7 @@ _None_
 
 Module `contract-agreement-api-v5`
 ----------------------------------
-**Artifact:** org.eclipse.edc:contract-agreement-api-v5:1.0.0-RC8
+**Artifact:** org.eclipse.edc:contract-agreement-api-v5:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -852,7 +823,7 @@ _None_
 
 Module `contract-definition-api`
 --------------------------------
-**Artifact:** org.eclipse.edc:contract-definition-api:1.0.0-RC8
+**Artifact:** org.eclipse.edc:contract-definition-api:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -883,7 +854,7 @@ _None_
 
 Module `contract-definition-api-v5`
 -----------------------------------
-**Artifact:** org.eclipse.edc:contract-definition-api-v5:1.0.0-RC8
+**Artifact:** org.eclipse.edc:contract-definition-api-v5:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -913,7 +884,7 @@ _None_
 
 Module `contract-definition-store-sql`
 --------------------------------------
-**Artifact:** org.eclipse.edc:contract-definition-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:contract-definition-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -926,6 +897,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -946,7 +919,7 @@ _None_
 
 Module `contract-negotiation-api`
 ---------------------------------
-**Artifact:** org.eclipse.edc:contract-negotiation-api:1.0.0-RC8
+**Artifact:** org.eclipse.edc:contract-negotiation-api:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -976,7 +949,7 @@ _None_
 
 Module `contract-negotiation-api-v5`
 ------------------------------------
-**Artifact:** org.eclipse.edc:contract-negotiation-api-v5:1.0.0-RC8
+**Artifact:** org.eclipse.edc:contract-negotiation-api-v5:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1007,7 +980,7 @@ _None_
 
 Module `contract-negotiation-store-sql`
 ---------------------------------------
-**Artifact:** org.eclipse.edc:contract-negotiation-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:contract-negotiation-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1020,6 +993,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -1042,7 +1017,7 @@ _None_
 
 Module `control-plane-aggregate-services`
 -----------------------------------------
-**Artifact:** org.eclipse.edc:control-plane-aggregate-services:1.0.0-RC8
+**Artifact:** org.eclipse.edc:control-plane-aggregate-services:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1133,7 +1108,7 @@ _None_
 
 Module `control-plane-catalog`
 ------------------------------
-**Artifact:** org.eclipse.edc:control-plane-catalog:1.0.0-RC8
+**Artifact:** org.eclipse.edc:control-plane-catalog:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1179,7 +1154,7 @@ _None_
 
 Module `control-plane-contract`
 -------------------------------
-**Artifact:** org.eclipse.edc:control-plane-contract:1.0.0-RC8
+**Artifact:** org.eclipse.edc:control-plane-contract:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1187,6 +1162,40 @@ Module `control-plane-contract`
 _None_
 
 ### Extensions
+#### Class: `org.eclipse.edc.connector.controlplane.contract.ContractCoreExtension`
+**Name:** "Contract Core"
+
+**Overview:** No overview provided.
+
+
+### Configuration
+
+| Key                                                   | Required | Type     | Default | Pattern | Min | Max | Description                                                                 |
+| ----------------------------------------------------- | -------- | -------- | ------- | ------- | --- | --- | --------------------------------------------------------------------------- |
+| `edc.negotiation.state-machine.iteration-wait-millis` | `*`      | `string` | `1000`  |         |     |     | The iteration wait time in milliseconds in the state machine.               |
+| `edc.negotiation.state-machine.batch-size`            | `*`      | `string` | `20`    |         |     |     | The number of entities to be processed on every iteration.                  |
+| `edc.negotiation.send.retry.limit`                    | `*`      | `string` | `7`     |         |     |     | How many times a specific operation must be tried before failing with error |
+| `edc.negotiation.send.retry.base-delay.ms`            | `*`      | `string` | `1000`  |         |     |     | The base delay for the consumer negotiation retry mechanism in millisecond  |
+
+#### Provided services
+- `org.eclipse.edc.connector.controlplane.contract.spi.validation.ContractValidationService`
+- `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.ContractNegotiationPendingGuardRegistry`
+- `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.NegotiationProcessors`
+
+#### Referenced (injected) services
+- `org.eclipse.edc.connector.controlplane.asset.spi.index.AssetIndex` (required)
+- `org.eclipse.edc.policy.engine.spi.PolicyEngine` (required)
+- `org.eclipse.edc.spi.monitor.Monitor` (required)
+- `java.time.Clock` (required)
+- `org.eclipse.edc.spi.event.EventRouter` (required)
+- `org.eclipse.edc.spi.types.TypeManager` (required)
+- `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.observe.ContractNegotiationObservable` (required)
+- `org.eclipse.edc.protocol.spi.ProtocolWebhookResolver` (required)
+- `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.store.ContractNegotiationStore` (required)
+- `org.eclipse.edc.connector.controlplane.contract.spi.offer.store.ContractDefinitionStore` (required)
+- `org.eclipse.edc.participantcontext.spi.identity.ParticipantIdentityResolver` (required)
+- `org.eclipse.edc.connector.controlplane.services.spi.protocol.ProtocolRemoteMessageDispatcher` (required)
+
 #### Class: `org.eclipse.edc.connector.controlplane.contract.ContractNegotiationCommandExtension`
 **Name:** "Contract Negotiation command handlers"
 
@@ -1223,44 +1232,9 @@ _None_
 - `org.eclipse.edc.connector.controlplane.policy.spi.store.PolicyDefinitionStore` (required)
 - `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.store.ContractNegotiationStore` (required)
 
-#### Class: `org.eclipse.edc.connector.controlplane.contract.ContractCoreExtension`
-**Name:** "Contract Core"
-
-**Overview:** No overview provided.
-
-
-### Configuration
-
-| Key                                                   | Required | Type     | Default | Pattern | Min | Max | Description                                                                                                                                          |
-| ----------------------------------------------------- | -------- | -------- | ------- | ------- | --- | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `edc.negotiation.state-machine.iteration-wait-millis` | `*`      | `string` | `1000`  |         |     |     | The iteration wait time in milliseconds in the state machine.                                                                                        |
-| `edc.negotiation.state-machine.batch-size`            | `*`      | `string` | `20`    |         |     |     | The number of entities to be processed on every iteration.                                                                                           |
-| `edc.negotiation.send.retry.limit`                    | `*`      | `string` | `7`     |         |     |     | How many times a specific operation must be tried before failing with error                                                                          |
-| `edc.negotiation.send.retry.base-delay.ms`            | `*`      | `string` | `1000`  |         |     |     | The base delay for the consumer negotiation retry mechanism in millisecond                                                                           |
-| `edc.negotiation.approval.enabled`                    | `*`      | `string` | `false` |         |     |     | Enables the manual approval of provider contract negotiations, driven by the contract policy evaluation in the 'approval.contract.negotiation' scope |
-
-#### Provided services
-- `org.eclipse.edc.connector.controlplane.contract.spi.validation.ContractValidationService`
-- `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.ContractNegotiationPendingGuardRegistry`
-- `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.NegotiationProcessors`
-
-#### Referenced (injected) services
-- `org.eclipse.edc.connector.controlplane.asset.spi.index.AssetIndex` (required)
-- `org.eclipse.edc.policy.engine.spi.PolicyEngine` (required)
-- `org.eclipse.edc.spi.monitor.Monitor` (required)
-- `java.time.Clock` (required)
-- `org.eclipse.edc.spi.event.EventRouter` (required)
-- `org.eclipse.edc.spi.types.TypeManager` (required)
-- `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.observe.ContractNegotiationObservable` (required)
-- `org.eclipse.edc.protocol.spi.ProtocolWebhookResolver` (required)
-- `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.store.ContractNegotiationStore` (required)
-- `org.eclipse.edc.connector.controlplane.contract.spi.offer.store.ContractDefinitionStore` (required)
-- `org.eclipse.edc.participantcontext.spi.identity.ParticipantIdentityResolver` (required)
-- `org.eclipse.edc.connector.controlplane.services.spi.protocol.ProtocolRemoteMessageDispatcher` (required)
-
 Module `control-plane-contract-manager`
 ---------------------------------------
-**Artifact:** org.eclipse.edc:control-plane-contract-manager:1.0.0-RC8
+**Artifact:** org.eclipse.edc:control-plane-contract-manager:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1273,6 +1247,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.statemachine=polling` _(loaded as default if `edc.feature.statemachine` is not configured)_
 
 ### Configuration
 
@@ -1300,7 +1276,7 @@ _None_
 
 Module `control-plane-contract-task-executor`
 ---------------------------------------------
-**Artifact:** org.eclipse.edc:control-plane-contract-task-executor:1.0.0-RC8
+**Artifact:** org.eclipse.edc:control-plane-contract-task-executor:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1313,6 +1289,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.statemachine=task`
 
 ### Configuration_None_
 
@@ -1333,7 +1311,7 @@ _None_
 
 Module `control-plane-core`
 ---------------------------
-**Artifact:** org.eclipse.edc:control-plane-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:control-plane-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1377,64 +1355,64 @@ _None_
 Module `control-plane-spi`
 --------------------------
 **Name:** Control Plane SPI
-**Artifact:** org.eclipse.edc:control-plane-spi:1.0.0-RC8
+**Artifact:** org.eclipse.edc:control-plane-spi:1.0.0-RC9
 
 **Categories:** _None_
 
 ### Extension points
-  - `org.eclipse.edc.spi.iam.IdentityService`
-  - `org.eclipse.edc.participant.spi.ParticipantIdMapper`
-  - `org.eclipse.edc.crawler.spi.TargetNodeFilter`
   - `org.eclipse.edc.crawler.spi.TargetNodeDirectory`
+  - `org.eclipse.edc.crawler.spi.TargetNodeFilter`
+  - `org.eclipse.edc.participant.spi.ParticipantIdMapper`
+  - `org.eclipse.edc.spi.iam.IdentityService`
+  - `org.eclipse.edc.controlplane.tasks.TaskObservable`
+  - `org.eclipse.edc.controlplane.transfer.spi.TransferProcessTaskExecutor`
+  - `org.eclipse.edc.controlplane.contract.spi.negotiation.ContractNegotiationTaskExecutor`
+  - `org.eclipse.edc.controlplane.iam.AudienceResolver`
+  - `org.eclipse.edc.policy.context.request.spi.RequestScopeExtractorRegistry`
+  - `org.eclipse.edc.policy.cel.function.CelFunctionRegistry`
+  - `org.eclipse.edc.policy.cel.function.context.CelParticipantAgentClaimMapperRegistry`
+  - `org.eclipse.edc.policy.engine.spi.PolicyEngine`
+  - `org.eclipse.edc.policy.engine.spi.RuleBindingRegistry`
+  - `org.eclipse.edc.protocol.spi.ParticipantIdExtractionFunction`
+  - `org.eclipse.edc.protocol.spi.discovery.DiscoveryService`
+  - `org.eclipse.edc.protocol.spi.DefaultParticipantIdExtractionFunction`
+  - `org.eclipse.edc.protocol.spi.ProtocolWebhookResolver`
+  - `org.eclipse.edc.protocol.spi.ParticipantProfileService`
+  - `org.eclipse.edc.protocol.spi.service.DataspaceProfileService`
+  - `org.eclipse.edc.protocol.spi.store.DataspaceProfileStore`
   - `org.eclipse.edc.participantcontext.spi.config.validation.ParticipantContextConfigValidatorRegistry`
   - `org.eclipse.edc.participantcontext.single.spi.SingleParticipantContextSupplier`
   - `org.eclipse.edc.catalog.spi.FederatedCatalogCache`
-  - `org.eclipse.edc.policy.context.request.spi.RequestScopeExtractorRegistry`
-  - `org.eclipse.edc.policy.cel.function.context.CelParticipantAgentClaimMapperRegistry`
-  - `org.eclipse.edc.policy.cel.function.CelFunctionRegistry`
-  - `org.eclipse.edc.policy.engine.spi.PolicyEngine`
-  - `org.eclipse.edc.policy.engine.spi.RuleBindingRegistry`
-  - `org.eclipse.edc.controlplane.tasks.TaskObservable`
-  - `org.eclipse.edc.controlplane.iam.AudienceResolver`
-  - `org.eclipse.edc.controlplane.contract.spi.negotiation.ContractNegotiationTaskExecutor`
-  - `org.eclipse.edc.controlplane.transfer.spi.TransferProcessTaskExecutor`
-  - `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.store.ContractNegotiationStore`
-  - `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.observe.ContractNegotiationObservable`
-  - `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.ContractNegotiationPendingGuard`
-  - `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.ProviderContractNegotiationManager`
-  - `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.NegotiationWaitStrategy`
-  - `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.ConsumerContractNegotiationManager`
-  - `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.ContractNegotiationPendingGuardRegistry`
-  - `org.eclipse.edc.connector.controlplane.contract.spi.offer.store.ContractDefinitionStore`
-  - `org.eclipse.edc.connector.controlplane.contract.spi.validation.ContractValidationService`
-  - `org.eclipse.edc.connector.controlplane.services.spi.callback.CallbackRegistry`
-  - `org.eclipse.edc.connector.controlplane.services.spi.callback.ParticipantCallbackResolver`
-  - `org.eclipse.edc.connector.controlplane.services.spi.protocol.ProtocolTokenValidator`
-  - `org.eclipse.edc.connector.controlplane.services.spi.policydefinition.PolicyDefinitionService`
-  - `org.eclipse.edc.connector.controlplane.catalog.spi.ContractDefinitionResolver`
-  - `org.eclipse.edc.connector.controlplane.policy.spi.store.PolicyArchive`
-  - `org.eclipse.edc.connector.controlplane.policy.spi.store.PolicyDefinitionStore`
-  - `org.eclipse.edc.connector.controlplane.asset.spi.index.AssetIndex`
-  - `org.eclipse.edc.connector.controlplane.asset.spi.index.DataAddressResolver`
-  - `org.eclipse.edc.connector.controlplane.transfer.spi.store.TransferProcessStore`
-  - `org.eclipse.edc.connector.controlplane.transfer.spi.observe.TransferProcessObservable`
-  - `org.eclipse.edc.connector.controlplane.transfer.spi.TransferProcessManager`
-  - `org.eclipse.edc.connector.controlplane.transfer.spi.TransferProcessPendingGuard`
-  - `org.eclipse.edc.connector.controlplane.dataplane.spi.DataPlaneSelectorService`
   - `org.eclipse.edc.connector.controlplane.partner.spi.store.PartnerStore`
   - `org.eclipse.edc.connector.controlplane.partner.spi.store.PartnerGroupStore`
-  - `org.eclipse.edc.protocol.spi.ParticipantProfileService`
-  - `org.eclipse.edc.protocol.spi.store.DataspaceProfileStore`
-  - `org.eclipse.edc.protocol.spi.DefaultParticipantIdExtractionFunction`
-  - `org.eclipse.edc.protocol.spi.service.DataspaceProfileService`
-  - `org.eclipse.edc.protocol.spi.ProtocolWebhookResolver`
-  - `org.eclipse.edc.protocol.spi.discovery.DiscoveryService`
-  - `org.eclipse.edc.protocol.spi.ParticipantIdExtractionFunction`
+  - `org.eclipse.edc.connector.controlplane.dataplane.spi.DataPlaneSelectorService`
+  - `org.eclipse.edc.connector.controlplane.asset.spi.index.DataAddressResolver`
+  - `org.eclipse.edc.connector.controlplane.asset.spi.index.AssetIndex`
+  - `org.eclipse.edc.connector.controlplane.policy.spi.store.PolicyArchive`
+  - `org.eclipse.edc.connector.controlplane.policy.spi.store.PolicyDefinitionStore`
+  - `org.eclipse.edc.connector.controlplane.transfer.spi.observe.TransferProcessObservable`
+  - `org.eclipse.edc.connector.controlplane.transfer.spi.TransferProcessPendingGuard`
+  - `org.eclipse.edc.connector.controlplane.transfer.spi.store.TransferProcessStore`
+  - `org.eclipse.edc.connector.controlplane.transfer.spi.TransferProcessManager`
+  - `org.eclipse.edc.connector.controlplane.catalog.spi.ContractDefinitionResolver`
+  - `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.NegotiationWaitStrategy`
+  - `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.ContractNegotiationPendingGuardRegistry`
+  - `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.ConsumerContractNegotiationManager`
+  - `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.observe.ContractNegotiationObservable`
+  - `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.ProviderContractNegotiationManager`
+  - `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.store.ContractNegotiationStore`
+  - `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.ContractNegotiationPendingGuard`
+  - `org.eclipse.edc.connector.controlplane.contract.spi.validation.ContractValidationService`
+  - `org.eclipse.edc.connector.controlplane.contract.spi.offer.store.ContractDefinitionStore`
+  - `org.eclipse.edc.connector.controlplane.services.spi.protocol.ProtocolTokenValidator`
+  - `org.eclipse.edc.connector.controlplane.services.spi.callback.ParticipantCallbackResolver`
+  - `org.eclipse.edc.connector.controlplane.services.spi.callback.CallbackRegistry`
+  - `org.eclipse.edc.connector.controlplane.services.spi.policydefinition.PolicyDefinitionService`
 
 ### Extensions
 Module `control-plane-transfer`
 -------------------------------
-**Artifact:** org.eclipse.edc:control-plane-transfer:1.0.0-RC8
+**Artifact:** org.eclipse.edc:control-plane-transfer:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1516,7 +1494,7 @@ _None_
 
 Module `control-plane-transfer-manager`
 ---------------------------------------
-**Artifact:** org.eclipse.edc:control-plane-transfer-manager:1.0.0-RC8
+**Artifact:** org.eclipse.edc:control-plane-transfer-manager:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1530,6 +1508,8 @@ _None_
 **Overview:**  Provides transfer manager service to the system.
 
 
+
+**Feature:** `edc.feature.statemachine=polling` _(loaded as default if `edc.feature.statemachine` is not configured)_
 
 ### Configuration
 
@@ -1554,7 +1534,7 @@ _None_
 
 Module `control-plane-transfer-task-executor`
 ---------------------------------------------
-**Artifact:** org.eclipse.edc:control-plane-transfer-task-executor:1.0.0-RC8
+**Artifact:** org.eclipse.edc:control-plane-transfer-task-executor:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1567,6 +1547,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.statemachine=task`
 
 ### Configuration_None_
 
@@ -1587,49 +1569,48 @@ _None_
 Module `core-spi`
 -----------------
 **Name:** Core services
-**Artifact:** org.eclipse.edc:core-spi:1.0.0-RC8
+**Artifact:** org.eclipse.edc:core-spi:1.0.0-RC9
 
 **Categories:** _None_
 
 ### Extension points
-  - `org.eclipse.edc.spi.security.SignatureService`
-  - `org.eclipse.edc.spi.security.Vault`
-  - `org.eclipse.edc.spi.monitor.Monitor`
-  - `org.eclipse.edc.spi.event.EventRouter`
   - `org.eclipse.edc.spi.command.CommandHandlerRegistry`
+  - `org.eclipse.edc.spi.event.EventRouter`
   - `org.eclipse.edc.spi.system.ExecutorInstrumentation`
   - `org.eclipse.edc.spi.system.health.HealthCheckService`
-  - `org.eclipse.edc.keys.spi.PrivateKeyResolver`
+  - `org.eclipse.edc.spi.security.Vault`
+  - `org.eclipse.edc.spi.security.SignatureService`
+  - `org.eclipse.edc.transaction.datasource.spi.DataSourceRegistry`
+  - `org.eclipse.edc.transaction.spi.TransactionContext`
+  - `org.eclipse.edc.vault.hashicorp.spi.auth.HashicorpVaultTokenProvider`
+  - `org.eclipse.edc.vault.hashicorp.spi.auth.HashicorpVaultTokenProviderFactory`
+  - `org.eclipse.edc.jwt.spi.signer.JwsSignerProvider`
+  - `org.eclipse.edc.jwt.validation.jti.JtiValidationStore`
   - `org.eclipse.edc.keys.spi.LocalPublicKeyService`
+  - `org.eclipse.edc.keys.spi.PrivateKeyResolver`
+  - `org.eclipse.edc.document.cache.spi.resolver.DocumentResolver`
+  - `org.eclipse.edc.document.cache.spi.CachedDocumentService`
+  - `org.eclipse.edc.document.cache.spi.store.CachedDocumentStore`
+  - `org.eclipse.edc.web.spi.WebService`
+  - `org.eclipse.edc.web.spi.validation.InterceptorFunctionRegistry`
+  - `org.eclipse.edc.web.spi.WebServer`
+  - `org.eclipse.edc.api.auth.spi.registry.ApiAuthenticationProviderRegistry`
+  - `org.eclipse.edc.api.auth.spi.ApiAuthenticationProvider`
+  - `org.eclipse.edc.api.auth.spi.AuthenticationService`
+  - `org.eclipse.edc.validator.registration.spi.SchemaValidatorRegistrationService`
+  - `org.eclipse.edc.validator.registration.spi.SchemaValidatorFactory`
+  - `org.eclipse.edc.validator.registration.spi.store.SchemaValidatorRegistrationStore`
+  - `org.eclipse.edc.encryption.EncryptionAlgorithmRegistry`
   - `org.eclipse.edc.iam.oauth2.spi.client.Oauth2Client`
-  - `org.eclipse.edc.iam.did.spi.store.DidStore`
   - `org.eclipse.edc.iam.did.spi.resolution.DidResolverRegistry`
   - `org.eclipse.edc.iam.did.spi.resolution.DidPublicKeyResolver`
   - `org.eclipse.edc.iam.did.spi.credentials.CredentialsVerifier`
-  - `org.eclipse.edc.document.cache.spi.store.CachedDocumentStore`
-  - `org.eclipse.edc.document.cache.spi.CachedDocumentService`
-  - `org.eclipse.edc.document.cache.spi.resolver.DocumentResolver`
-  - `org.eclipse.edc.transaction.spi.TransactionContext`
-  - `org.eclipse.edc.transaction.datasource.spi.DataSourceRegistry`
-  - `org.eclipse.edc.web.spi.WebService`
-  - `org.eclipse.edc.web.spi.WebServer`
-  - `org.eclipse.edc.web.spi.validation.InterceptorFunctionRegistry`
-  - `org.eclipse.edc.api.auth.spi.ApiAuthenticationProvider`
-  - `org.eclipse.edc.api.auth.spi.AuthenticationService`
-  - `org.eclipse.edc.api.auth.spi.registry.ApiAuthenticationProviderRegistry`
-  - `org.eclipse.edc.encryption.EncryptionAlgorithmRegistry`
-  - `org.eclipse.edc.jwt.spi.signer.JwsSignerProvider`
-  - `org.eclipse.edc.jwt.validation.jti.JtiValidationStore`
-  - `org.eclipse.edc.vault.hashicorp.spi.auth.HashicorpVaultTokenProviderFactory`
-  - `org.eclipse.edc.vault.hashicorp.spi.auth.HashicorpVaultTokenProvider`
-  - `org.eclipse.edc.validator.registration.spi.store.SchemaValidatorRegistrationStore`
-  - `org.eclipse.edc.validator.registration.spi.SchemaValidatorFactory`
-  - `org.eclipse.edc.validator.registration.spi.SchemaValidatorRegistrationService`
+  - `org.eclipse.edc.iam.did.spi.store.DidStore`
 
 ### Extensions
 Module `data-plane-instance-store-sql`
 --------------------------------------
-**Artifact:** org.eclipse.edc:data-plane-instance-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:data-plane-instance-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1643,6 +1624,8 @@ _None_
 **Overview:**  Extensions that expose an implementation of {@link DataPlaneInstanceStore} that uses SQL as backend storage
 
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -1663,7 +1646,7 @@ _None_
 
 Module `data-plane-selector-api`
 --------------------------------
-**Artifact:** org.eclipse.edc:data-plane-selector-api:1.0.0-RC8
+**Artifact:** org.eclipse.edc:data-plane-selector-api:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1692,7 +1675,7 @@ _None_
 
 Module `data-plane-selector-api-v5`
 -----------------------------------
-**Artifact:** org.eclipse.edc:data-plane-selector-api-v5:1.0.0-RC8
+**Artifact:** org.eclipse.edc:data-plane-selector-api-v5:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1721,7 +1704,7 @@ _None_
 
 Module `data-plane-signaling-core`
 ----------------------------------
-**Artifact:** org.eclipse.edc:data-plane-signaling-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:data-plane-signaling-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1729,6 +1712,23 @@ Module `data-plane-signaling-core`
 _None_
 
 ### Extensions
+#### Class: `org.eclipse.edc.signaling.DataPlaneSignalingExtension`
+**Name:** "Data Plane Signaling"
+
+**Overview:** No overview provided.
+
+
+### Configuration_None_
+
+#### Provided services
+- `org.eclipse.edc.signaling.spi.authorization.SignalingAuthorizationRegistry`
+- `org.eclipse.edc.signaling.port.ClientFactory`
+
+#### Referenced (injected) services
+- `org.eclipse.edc.http.spi.EdcHttpClient` (required)
+- `org.eclipse.edc.spi.types.TypeManager` (required)
+- `org.eclipse.edc.spi.monitor.Monitor` (required)
+
 #### Class: `org.eclipse.edc.signaling.DataPlaneSignalingApiExtension`
 **Name:** "Data Plane Signaling Api"
 
@@ -1756,23 +1756,6 @@ _None_
 - `org.eclipse.edc.participantcontext.single.spi.SingleParticipantContextSupplier` (optional)
 - `org.eclipse.edc.api.auth.spi.AuthorizationService` (optional)
 
-#### Class: `org.eclipse.edc.signaling.DataPlaneSignalingExtension`
-**Name:** "Data Plane Signaling"
-
-**Overview:** No overview provided.
-
-
-### Configuration_None_
-
-#### Provided services
-- `org.eclipse.edc.signaling.spi.authorization.SignalingAuthorizationRegistry`
-- `org.eclipse.edc.signaling.port.ClientFactory`
-
-#### Referenced (injected) services
-- `org.eclipse.edc.http.spi.EdcHttpClient` (required)
-- `org.eclipse.edc.spi.types.TypeManager` (required)
-- `org.eclipse.edc.spi.monitor.Monitor` (required)
-
 #### Class: `org.eclipse.edc.signaling.DataPlaneSignalingFlowControllerExtension`
 **Name:** "Data Plane Signaling Api"
 
@@ -1793,7 +1776,7 @@ _None_
 
 Module `data-plane-signaling-oauth2`
 ------------------------------------
-**Artifact:** org.eclipse.edc:data-plane-signaling-oauth2:1.0.0-RC8
+**Artifact:** org.eclipse.edc:data-plane-signaling-oauth2:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1820,7 +1803,7 @@ _None_
 
 Module `data-plane-signaling-oauth2-token-exchange`
 ---------------------------------------------------
-**Artifact:** org.eclipse.edc:data-plane-signaling-oauth2-token-exchange:1.0.0-RC8
+**Artifact:** org.eclipse.edc:data-plane-signaling-oauth2-token-exchange:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1857,7 +1840,7 @@ _None_
 
 Module `dataspace-profile-context-api-v5`
 -----------------------------------------
-**Artifact:** org.eclipse.edc:dataspace-profile-context-api-v5:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dataspace-profile-context-api-v5:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1889,7 +1872,7 @@ _None_
 
 Module `dataspace-profile-store-sql`
 ------------------------------------
-**Artifact:** org.eclipse.edc:dataspace-profile-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dataspace-profile-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1902,6 +1885,8 @@ Module `dataspace-profile-store-sql`
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -1922,7 +1907,7 @@ Module `dataspace-profile-store-sql`
 
 Module `dcp-scope-api-v5`
 -------------------------
-**Artifact:** org.eclipse.edc:dcp-scope-api-v5:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dcp-scope-api-v5:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1952,7 +1937,7 @@ _None_
 
 Module `decentralized-claims-cel`
 ---------------------------------
-**Artifact:** org.eclipse.edc:decentralized-claims-cel:1.0.0-RC8
+**Artifact:** org.eclipse.edc:decentralized-claims-cel:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -1979,7 +1964,7 @@ _None_
 
 Module `decentralized-claims-core`
 ----------------------------------
-**Artifact:** org.eclipse.edc:decentralized-claims-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:decentralized-claims-core:1.0.0-RC9
 
 **Categories:** _iam, transform, jsonld, iam, transform, jsonld_
 
@@ -1987,63 +1972,6 @@ Module `decentralized-claims-core`
 _None_
 
 ### Extensions
-#### Class: `org.eclipse.edc.iam.decentralizedclaims.core.DynamicDcpScopeExtension`
-**Name:** "DCP Dynamic Scope Extension"
-
-**Overview:** No overview provided.
-
-
-### Configuration_None_
-
-#### Provided services
-- `org.eclipse.edc.iam.decentralizedclaims.spi.scope.DcpScopeRegistry`
-
-#### Referenced (injected) services
-- `org.eclipse.edc.transaction.spi.TransactionContext` (required)
-- `org.eclipse.edc.iam.decentralizedclaims.spi.scope.store.DcpScopeStore` (required)
-- `org.eclipse.edc.iam.decentralizedclaims.spi.scope.ScopeExtractorRegistry` (required)
-
-#### Class: `org.eclipse.edc.iam.decentralizedclaims.core.DcpCoreExtension`
-**Name:** "DCP Core Extension"
-
-**Overview:** No overview provided.
-
-
-### Configuration
-
-| Key                                         | Required | Type     | Default | Pattern | Min | Max | Description                                                                                                                                                                                                                                                                     |
-| ------------------------------------------- | -------- | -------- | ------- | ------- | --- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `edc.participant.did`                       |          | `string` | ``      |         |     |     | DID of the participant, only needed if different from the value in edc.participant.id                                                                                                                                                                                           |
-| `edc.sql.store.jti.cleanup.period`          | `*`      | `string` | `60`    |         |     |     | The period of the JTI entry reaper thread in seconds                                                                                                                                                                                                                            |
-| `edc.iam.accesstoken.jti.validation`        | `*`      | `string` | `true`  |         |     |     | Activate or deactivate JTI validation                                                                                                                                                                                                                                           |
-| `edc.iam.presentation.binding.required`     | `*`      | `string` | `false` |         |     |     | Rejects Verifiable Presentations that are not bound to an audience and an expiry: JWT presentations without 'exp' and VCDM 2.0 presentations without 'aud', Linked-Data presentations without a proof 'domain' and 'expires'. If disabled, these are only checked when present. |
-| `edc.iam.vc.validation.schema.subject-only` | `*`      | `string` | `false` |         |     |     | When set to true, the JSON schema referenced in a VC will be validated only against the credential subjects instead of the credential itself.                                                                                                                                   |
-
-#### Provided services
-- `org.eclipse.edc.spi.iam.IdentityService`
-- `org.eclipse.edc.iam.verifiablecredentials.spi.validation.PresentationVerifier`
-
-#### Referenced (injected) services
-- `org.eclipse.edc.iam.decentralizedclaims.spi.SecureTokenService` (required)
-- `org.eclipse.edc.spi.types.TypeManager` (required)
-- `org.eclipse.edc.iam.decentralizedclaims.spi.verification.CredentialVerifierRegistry` (required)
-- `org.eclipse.edc.jsonld.spi.JsonLd` (required)
-- `java.time.Clock` (required)
-- `org.eclipse.edc.iam.did.spi.resolution.DidResolverRegistry` (required)
-- `org.eclipse.edc.token.spi.TokenValidationService` (required)
-- `org.eclipse.edc.token.spi.TokenValidationRulesRegistry` (required)
-- `org.eclipse.edc.iam.did.spi.resolution.DidPublicKeyResolver` (required)
-- `org.eclipse.edc.iam.decentralizedclaims.spi.ClaimTokenCreatorFunction` (required)
-- `org.eclipse.edc.participant.spi.ParticipantAgentService` (required)
-- `org.eclipse.edc.iam.decentralizedclaims.spi.DcpParticipantAgentServiceExtension` (optional)
-- `org.eclipse.edc.iam.verifiablecredentials.spi.model.RevocationServiceRegistry` (required)
-- `org.eclipse.edc.participantcontext.spi.config.ParticipantContextConfig` (required)
-- `org.eclipse.edc.participantcontext.spi.config.validation.ParticipantContextConfigValidatorRegistry` (required)
-- `org.eclipse.edc.jwt.validation.jti.JtiValidationStore` (required)
-- `org.eclipse.edc.spi.system.ExecutorInstrumentation` (required)
-- `org.eclipse.edc.iam.decentralizedclaims.spi.PresentationRequestService` (required)
-- `org.eclipse.edc.protocol.spi.discovery.DiscoveryService` (required)
-
 #### Class: `org.eclipse.edc.iam.decentralizedclaims.core.DcpTransformExtension`
 **Name:** "DCP Transform Extension"
 
@@ -2060,42 +1988,6 @@ _None_
 - `org.eclipse.edc.jsonld.spi.JsonLd` (required)
 - `org.eclipse.edc.spi.types.TypeManager` (required)
 - `org.eclipse.edc.spi.monitor.Monitor` (required)
-
-#### Class: `org.eclipse.edc.iam.decentralizedclaims.core.DcpPresentationRequestExtension`
-**Name:** "DCP Presentation Request Extension"
-
-**Overview:** No overview provided.
-
-
-### Configuration_None_
-
-#### Provided services
-- `org.eclipse.edc.iam.decentralizedclaims.spi.PresentationRequestService`
-- `org.eclipse.edc.iam.decentralizedclaims.spi.CredentialServiceClient`
-
-#### Referenced (injected) services
-- `org.eclipse.edc.iam.decentralizedclaims.spi.SecureTokenService` (required)
-- `org.eclipse.edc.iam.did.spi.resolution.DidResolverRegistry` (required)
-- `org.eclipse.edc.transform.spi.TypeTransformerRegistry` (required)
-- `org.eclipse.edc.spi.types.TypeManager` (required)
-- `org.eclipse.edc.http.spi.EdcHttpClient` (required)
-- `org.eclipse.edc.jsonld.spi.JsonLd` (required)
-
-#### Class: `org.eclipse.edc.iam.decentralizedclaims.core.DcpScopeExtractorExtension`
-**Name:** "DCP scope extractor extension"
-
-**Overview:** No overview provided.
-
-
-### Configuration_None_
-
-#### Provided services
-_None_
-
-#### Referenced (injected) services
-- `org.eclipse.edc.iam.decentralizedclaims.spi.scope.ScopeExtractorRegistry` (required)
-- `org.eclipse.edc.policy.context.request.spi.RequestScopeExtractorRegistry` (required)
-- `org.eclipse.edc.iam.decentralizedclaims.spi.scope.DcpScopeRegistry` (required)
 
 #### Class: `org.eclipse.edc.iam.decentralizedclaims.core.DcpDefaultServicesExtension`
 **Name:** "DCP Extension to register default services"
@@ -2140,9 +2032,110 @@ _None_
 - `org.eclipse.edc.iam.decentralizedclaims.spi.scope.DcpScopeRegistry` (required)
 - `org.eclipse.edc.spi.monitor.Monitor` (required)
 
+#### Class: `org.eclipse.edc.iam.decentralizedclaims.core.DcpCoreExtension`
+**Name:** "DCP Core Extension"
+
+**Overview:** No overview provided.
+
+
+### Configuration
+
+| Key                                            | Required | Type     | Default | Pattern | Min | Max | Description                                                                                                                                                                                                                                                                     |
+| ---------------------------------------------- | -------- | -------- | ------- | ------- | --- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `edc.participant.did`                          |          | `string` | ``      |         |     |     | DID of the participant, only needed if different from the value in edc.participant.id                                                                                                                                                                                           |
+| `edc.sql.store.jti.cleanup.period`             | `*`      | `string` | `60`    |         |     |     | The period of the JTI entry reaper thread in seconds                                                                                                                                                                                                                            |
+| `edc.iam.accesstoken.jti.validation`           | `*`      | `string` | `true`  |         |     |     | Activate or deactivate JTI validation                                                                                                                                                                                                                                           |
+| `edc.iam.accesstoken.claims.required`          | `*`      | `string` | `true`  |         |     |     | If true (default), self-issued ID tokens without a 'jti' or 'iat' claim are rejected, as required by the DCP specification. Set to false to accept them from counter-parties whose token issuer does not set these claims.                                                      |
+| `edc.iam.presentation.binding.required`        | `*`      | `string` | `false` |         |     |     | Rejects Verifiable Presentations that are not bound to an audience and an expiry: JWT presentations without 'exp' and VCDM 2.0 presentations without 'aud', Linked-Data presentations without a proof 'domain' and 'expires'. If disabled, these are only checked when present. |
+| `edc.iam.vc.validation.schema.subject-only`    | `*`      | `string` | `false` |         |     |     | When set to true, the JSON schema referenced in a VC will be validated only against the credential subjects instead of the credential itself.                                                                                                                                   |
+| `edc.iam.vc.validation.issuer.types.match-any` | `*`      | `string` | `false` |         |     |     | If true, a credential is accepted when any of its types is supported by its trusted issuer. If false (default), the trusted issuer must support every type of the credential, except the base 'VerifiableCredential' type.                                                      |
+
+#### Provided services
+- `org.eclipse.edc.spi.iam.IdentityService`
+- `org.eclipse.edc.iam.verifiablecredentials.spi.validation.PresentationVerifier`
+
+#### Referenced (injected) services
+- `org.eclipse.edc.iam.decentralizedclaims.spi.SecureTokenService` (required)
+- `org.eclipse.edc.spi.types.TypeManager` (required)
+- `org.eclipse.edc.iam.decentralizedclaims.spi.verification.CredentialVerifierRegistry` (required)
+- `org.eclipse.edc.jsonld.spi.JsonLd` (required)
+- `java.time.Clock` (required)
+- `org.eclipse.edc.iam.did.spi.resolution.DidResolverRegistry` (required)
+- `org.eclipse.edc.token.spi.TokenValidationService` (required)
+- `org.eclipse.edc.token.spi.TokenValidationRulesRegistry` (required)
+- `org.eclipse.edc.iam.did.spi.resolution.DidPublicKeyResolver` (required)
+- `org.eclipse.edc.iam.decentralizedclaims.spi.ClaimTokenCreatorFunction` (required)
+- `org.eclipse.edc.participant.spi.ParticipantAgentService` (required)
+- `org.eclipse.edc.iam.decentralizedclaims.spi.DcpParticipantAgentServiceExtension` (optional)
+- `org.eclipse.edc.iam.verifiablecredentials.spi.model.RevocationServiceRegistry` (required)
+- `org.eclipse.edc.participantcontext.spi.config.ParticipantContextConfig` (required)
+- `org.eclipse.edc.participantcontext.spi.config.validation.ParticipantContextConfigValidatorRegistry` (required)
+- `org.eclipse.edc.jwt.validation.jti.JtiValidationStore` (required)
+- `org.eclipse.edc.spi.system.ExecutorInstrumentation` (required)
+- `org.eclipse.edc.iam.decentralizedclaims.spi.PresentationRequestService` (required)
+- `org.eclipse.edc.protocol.spi.discovery.DiscoveryService` (required)
+
+#### Class: `org.eclipse.edc.iam.decentralizedclaims.core.DcpPresentationRequestExtension`
+**Name:** "DCP Presentation Request Extension"
+
+**Overview:** No overview provided.
+
+
+### Configuration
+
+| Key                                           | Required | Type     | Default    | Pattern | Min | Max | Description                                                                                                                                  |
+| --------------------------------------------- | -------- | -------- | ---------- | ------- | --- | --- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `edc.iam.credentialservice.timeout.call`      | `*`      | `string` | `PT10S`    |         |     |     | Maximum duration of a presentation query to a Credential Service, including connecting and reading the response, in ISO-8601 duration format |
+| `edc.iam.credentialservice.retries.max`       | `*`      | `string` | `0`        |         |     |     | Maximum number of retries of a presentation query that could not be sent (connection failure)                                                |
+| `edc.iam.credentialservice.response.size.max` | `*`      | `string` | `10485760` |         |     |     | Maximum size of a presentation query response, in bytes                                                                                      |
+
+#### Provided services
+- `org.eclipse.edc.iam.decentralizedclaims.spi.PresentationRequestService`
+- `org.eclipse.edc.iam.decentralizedclaims.spi.CredentialServiceClient`
+
+#### Referenced (injected) services
+- `org.eclipse.edc.iam.decentralizedclaims.spi.SecureTokenService` (required)
+- `org.eclipse.edc.iam.did.spi.resolution.DidResolverRegistry` (required)
+- `org.eclipse.edc.transform.spi.TypeTransformerRegistry` (required)
+- `org.eclipse.edc.spi.types.TypeManager` (required)
+- `org.eclipse.edc.http.spi.EdcHttpClient` (required)
+- `org.eclipse.edc.jsonld.spi.JsonLd` (required)
+
+#### Class: `org.eclipse.edc.iam.decentralizedclaims.core.DynamicDcpScopeExtension`
+**Name:** "DCP Dynamic Scope Extension"
+
+**Overview:** No overview provided.
+
+
+### Configuration_None_
+
+#### Provided services
+- `org.eclipse.edc.iam.decentralizedclaims.spi.scope.DcpScopeRegistry`
+
+#### Referenced (injected) services
+- `org.eclipse.edc.transaction.spi.TransactionContext` (required)
+- `org.eclipse.edc.iam.decentralizedclaims.spi.scope.store.DcpScopeStore` (required)
+- `org.eclipse.edc.iam.decentralizedclaims.spi.scope.ScopeExtractorRegistry` (required)
+
+#### Class: `org.eclipse.edc.iam.decentralizedclaims.core.DcpScopeExtractorExtension`
+**Name:** "DCP scope extractor extension"
+
+**Overview:** No overview provided.
+
+
+### Configuration_None_
+
+#### Provided services
+_None_
+
+#### Referenced (injected) services
+- `org.eclipse.edc.iam.decentralizedclaims.spi.scope.ScopeExtractorRegistry` (required)
+- `org.eclipse.edc.policy.context.request.spi.RequestScopeExtractorRegistry` (required)
+- `org.eclipse.edc.iam.decentralizedclaims.spi.scope.DcpScopeRegistry` (required)
+
 Module `decentralized-claims-ldp`
 ---------------------------------
-**Artifact:** org.eclipse.edc:decentralized-claims-ldp:1.0.0-RC8
+**Artifact:** org.eclipse.edc:decentralized-claims-ldp:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2179,7 +2172,7 @@ _None_
 
 Module `decentralized-claims-store-sql`
 ---------------------------------------
-**Artifact:** org.eclipse.edc:decentralized-claims-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:decentralized-claims-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2193,6 +2186,8 @@ _None_
 **Overview:**  Provides an SQL-backed implementation of {@link DcpScopeStore}.
 
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -2213,7 +2208,7 @@ _None_
 
 Module `decentralized-claims-sts-registry`
 ------------------------------------------
-**Artifact:** org.eclipse.edc:decentralized-claims-sts-registry:1.0.0-RC8
+**Artifact:** org.eclipse.edc:decentralized-claims-sts-registry:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2245,7 +2240,7 @@ _None_
 
 Module `decentralized-claims-sts-remote-client`
 -----------------------------------------------
-**Artifact:** org.eclipse.edc:decentralized-claims-sts-remote-client:1.0.0-RC8
+**Artifact:** org.eclipse.edc:decentralized-claims-sts-remote-client:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2278,7 +2273,7 @@ _None_
 
 Module `decentralized-claims-sts-remote-registrar`
 --------------------------------------------------
-**Artifact:** org.eclipse.edc:decentralized-claims-sts-remote-registrar:1.0.0-RC8
+**Artifact:** org.eclipse.edc:decentralized-claims-sts-remote-registrar:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2314,7 +2309,7 @@ _None_
 
 Module `decentralized-claims-sts-signature-registrar`
 -----------------------------------------------------
-**Artifact:** org.eclipse.edc:decentralized-claims-sts-signature-registrar:1.0.0-RC8
+**Artifact:** org.eclipse.edc:decentralized-claims-sts-signature-registrar:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2349,7 +2344,7 @@ _None_
 
 Module `discovery-api-v5`
 -------------------------
-**Artifact:** org.eclipse.edc:discovery-api-v5:1.0.0-RC8
+**Artifact:** org.eclipse.edc:discovery-api-v5:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2380,7 +2375,7 @@ _None_
 
 Module `document-cache-api`
 ---------------------------
-**Artifact:** org.eclipse.edc:document-cache-api:1.0.0-RC8
+**Artifact:** org.eclipse.edc:document-cache-api:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2409,7 +2404,7 @@ _None_
 
 Module `document-cache-core`
 ----------------------------
-**Artifact:** org.eclipse.edc:document-cache-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:document-cache-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2463,7 +2458,7 @@ _None_
 
 Module `document-cache-store-sql`
 ---------------------------------
-**Artifact:** org.eclipse.edc:document-cache-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:document-cache-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2476,6 +2471,8 @@ Module `document-cache-store-sql`
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -2496,7 +2493,7 @@ Module `document-cache-store-sql`
 
 Module `dps-tck-connector-under-test`
 -------------------------------------
-**Artifact:** org.eclipse.edc:dps-tck-connector-under-test:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dps-tck-connector-under-test:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2536,7 +2533,7 @@ _None_
 
 Module `dps-tck-virtual-connector-under-test`
 ---------------------------------------------
-**Artifact:** org.eclipse.edc:dps-tck-virtual-connector-under-test:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dps-tck-virtual-connector-under-test:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2577,7 +2574,7 @@ _None_
 
 Module `dsp-catalog-http-api-2025`
 ----------------------------------
-**Artifact:** org.eclipse.edc:dsp-catalog-http-api-2025:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-catalog-http-api-2025:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2614,7 +2611,7 @@ _None_
 
 Module `dsp-catalog-http-api-2025-virtual`
 ------------------------------------------
-**Artifact:** org.eclipse.edc:dsp-catalog-http-api-2025-virtual:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-catalog-http-api-2025-virtual:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2652,7 +2649,7 @@ _None_
 
 Module `dsp-catalog-http-dispatcher`
 ------------------------------------
-**Artifact:** org.eclipse.edc:dsp-catalog-http-dispatcher:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-catalog-http-dispatcher:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2680,7 +2677,7 @@ _None_
 
 Module `dsp-catalog-transform-2025`
 -----------------------------------
-**Artifact:** org.eclipse.edc:dsp-catalog-transform-2025:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-catalog-transform-2025:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2695,7 +2692,11 @@ _None_
 
 
 
-### Configuration_None_
+### Configuration
+
+| Key                         | Required | Type     | Default | Pattern | Min | Max | Description                                                                                                                                                                                                                                                                                                                                                                                       |
+| --------------------------- | -------- | -------- | ------- | ------- | --- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `edc.dsp.catalog.limit.max` |          | `string` | ``      |         |     |     | Maximum number of datasets in a page of the DSP catalog. A catalog request with a greater limit gets this many datasets, and a next link to the following ones. Consumers that page by offset and stop at the first page that is not full (e.g. the catalog crawler before it followed the next links) get only part of the catalog when this is lower than their page size. Not set: no maximum. |
 
 #### Provided services
 _None_
@@ -2708,7 +2709,7 @@ _None_
 
 Module `dsp-http-api-base-configuration`
 ----------------------------------------
-**Artifact:** org.eclipse.edc:dsp-http-api-base-configuration:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-http-api-base-configuration:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2743,7 +2744,7 @@ _None_
 
 Module `dsp-http-api-configuration-2025`
 ----------------------------------------
-**Artifact:** org.eclipse.edc:dsp-http-api-configuration-2025:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-http-api-configuration-2025:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2780,7 +2781,7 @@ _None_
 
 Module `dsp-http-api-configuration-2025-virtual`
 ------------------------------------------------
-**Artifact:** org.eclipse.edc:dsp-http-api-configuration-2025-virtual:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-http-api-configuration-2025-virtual:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2817,7 +2818,7 @@ _None_
 
 Module `dsp-http-core`
 ----------------------
-**Artifact:** org.eclipse.edc:dsp-http-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-http-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2858,7 +2859,7 @@ _None_
 
 Module `dsp-http-core-virtual`
 ------------------------------
-**Artifact:** org.eclipse.edc:dsp-http-core-virtual:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-http-core-virtual:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2913,7 +2914,7 @@ _None_
 
 Module `dsp-metadata-http-api-virtual`
 --------------------------------------
-**Artifact:** org.eclipse.edc:dsp-metadata-http-api-virtual:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-metadata-http-api-virtual:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2943,7 +2944,7 @@ _None_
 
 Module `dsp-negotiation-http-api-2025`
 --------------------------------------
-**Artifact:** org.eclipse.edc:dsp-negotiation-http-api-2025:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-negotiation-http-api-2025:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -2975,7 +2976,7 @@ _None_
 
 Module `dsp-negotiation-http-api-2025-virtual`
 ----------------------------------------------
-**Artifact:** org.eclipse.edc:dsp-negotiation-http-api-2025-virtual:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-negotiation-http-api-2025-virtual:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3007,7 +3008,7 @@ _None_
 
 Module `dsp-negotiation-http-dispatcher`
 ----------------------------------------
-**Artifact:** org.eclipse.edc:dsp-negotiation-http-dispatcher:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-negotiation-http-dispatcher:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3036,7 +3037,7 @@ _None_
 
 Module `dsp-negotiation-transform-2025`
 ---------------------------------------
-**Artifact:** org.eclipse.edc:dsp-negotiation-transform-2025:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-negotiation-transform-2025:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3061,7 +3062,7 @@ _None_
 
 Module `dsp-transfer-process-http-api-2025`
 -------------------------------------------
-**Artifact:** org.eclipse.edc:dsp-transfer-process-http-api-2025:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-transfer-process-http-api-2025:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3093,7 +3094,7 @@ _None_
 
 Module `dsp-transfer-process-http-api-2025-virtual`
 ---------------------------------------------------
-**Artifact:** org.eclipse.edc:dsp-transfer-process-http-api-2025-virtual:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-transfer-process-http-api-2025-virtual:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3125,7 +3126,7 @@ _None_
 
 Module `dsp-transfer-process-http-dispatcher`
 ---------------------------------------------
-**Artifact:** org.eclipse.edc:dsp-transfer-process-http-dispatcher:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-transfer-process-http-dispatcher:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3155,7 +3156,7 @@ _None_
 
 Module `dsp-transfer-process-transform-2025`
 --------------------------------------------
-**Artifact:** org.eclipse.edc:dsp-transfer-process-transform-2025:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-transfer-process-transform-2025:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3181,7 +3182,7 @@ _None_
 
 Module `dsp-version-http-api`
 -----------------------------
-**Artifact:** org.eclipse.edc:dsp-version-http-api:1.0.0-RC8
+**Artifact:** org.eclipse.edc:dsp-version-http-api:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3210,7 +3211,7 @@ _None_
 
 Module `events-cloud-http`
 --------------------------
-**Artifact:** org.eclipse.edc:events-cloud-http:1.0.0-RC8
+**Artifact:** org.eclipse.edc:events-cloud-http:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3242,7 +3243,7 @@ _None_
 
 Module `events-nats`
 --------------------
-**Artifact:** org.eclipse.edc:events-nats:1.0.0-RC8
+**Artifact:** org.eclipse.edc:events-nats:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3255,6 +3256,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.events=nats`
 
 ### Configuration
 
@@ -3278,7 +3281,7 @@ _None_
 
 Module `federated-catalog-api`
 ------------------------------
-**Artifact:** org.eclipse.edc:federated-catalog-api:1.0.0-RC8
+**Artifact:** org.eclipse.edc:federated-catalog-api:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3310,7 +3313,7 @@ _None_
 
 Module `federated-catalog-cache-sql`
 ------------------------------------
-**Artifact:** org.eclipse.edc:federated-catalog-cache-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:federated-catalog-cache-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3323,6 +3326,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -3343,7 +3348,7 @@ _None_
 
 Module `iam-mock`
 -----------------
-**Artifact:** org.eclipse.edc:iam-mock:1.0.0-RC8
+**Artifact:** org.eclipse.edc:iam-mock:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3377,7 +3382,7 @@ _None_
 
 Module `identity-did-core`
 --------------------------
-**Artifact:** org.eclipse.edc:identity-did-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:identity-did-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3408,7 +3413,7 @@ _None_
 
 Module `identity-did-web`
 -------------------------
-**Artifact:** org.eclipse.edc:identity-did-web:1.0.0-RC8
+**Artifact:** org.eclipse.edc:identity-did-web:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3425,10 +3430,13 @@ _None_
 
 ### Configuration
 
-| Key                         | Required | Type     | Default | Pattern | Min | Max | Description |
-| --------------------------- | -------- | -------- | ------- | ------- | --- | --- | ----------- |
-| `edc.webdid.doh.url`        | `*`      | `string` | ``      |         |     |     |             |
-| `edc.iam.did.web.use.https` | `*`      | `string` | ``      |         |     |     |             |
+| Key                                 | Required | Type     | Default   | Pattern | Min | Max | Description                                                                                                                   |
+| ----------------------------------- | -------- | -------- | --------- | ------- | --- | --- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `edc.webdid.doh.url`                | `*`      | `string` | ``        |         |     |     |                                                                                                                               |
+| `edc.iam.did.web.use.https`         | `*`      | `string` | ``        |         |     |     |                                                                                                                               |
+| `edc.iam.did.web.timeout.call`      | `*`      | `string` | `PT5S`    |         |     |     | Maximum duration of a single DID document request, including connecting and reading the response, in ISO-8601 duration format |
+| `edc.iam.did.web.retries.max`       | `*`      | `string` | `1`       |         |     |     | Maximum number of retries of a failed DID document request (connection failure or server error)                               |
+| `edc.iam.did.web.response.size.max` | `*`      | `string` | `1048576` |         |     |     | Maximum size of a DID document, in bytes                                                                                      |
 
 #### Provided services
 _None_
@@ -3440,7 +3448,7 @@ _None_
 
 Module `jersey-core`
 --------------------
-**Artifact:** org.eclipse.edc:jersey-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:jersey-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3470,7 +3478,7 @@ _None_
 
 Module `jersey-micrometer`
 --------------------------
-**Artifact:** org.eclipse.edc:jersey-micrometer:1.0.0-RC8
+**Artifact:** org.eclipse.edc:jersey-micrometer:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3479,7 +3487,14 @@ _None_
 
 ### Extensions
 #### Class: `org.eclipse.edc.web.jersey.micrometer.JerseyMicrometerExtension`
-**Name:** "JerseyMicrometerExtension"
+**Name:** "Jersey Micrometer Metrics"
+
+**Overview:**  An extension that register a Micrometer {@link MetricsApplicationEventListener} into Jersey to
+ provide metrics and request timings, for the API contexts configured in {@link #JERSEY_METRICS_CONTEXTS}.
+
+
+
+**Feature:** `edc.feature.observability=true`
 
 ### Configuration
 
@@ -3499,7 +3514,7 @@ _None_
 
 Module `jetty-core`
 -------------------
-**Artifact:** org.eclipse.edc:jetty-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:jetty-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3531,7 +3546,7 @@ _None_
 
 Module `jetty-micrometer`
 -------------------------
-**Artifact:** org.eclipse.edc:jetty-micrometer:1.0.0-RC8
+**Artifact:** org.eclipse.edc:jetty-micrometer:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3546,6 +3561,8 @@ _None_
  provide server metrics.
 
 
+
+**Feature:** `edc.feature.observability=true`
 
 ### Configuration
 
@@ -3563,7 +3580,7 @@ _None_
 
 Module `json-ld`
 ----------------
-**Artifact:** org.eclipse.edc:json-ld:1.0.0-RC8
+**Artifact:** org.eclipse.edc:json-ld:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3600,7 +3617,7 @@ _None_
 
 Module `jti-validation-store-sql`
 ---------------------------------
-**Artifact:** org.eclipse.edc:jti-validation-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:jti-validation-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3613,6 +3630,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -3633,7 +3652,7 @@ _None_
 
 Module `management-api-authorization`
 -------------------------------------
-**Artifact:** org.eclipse.edc:management-api-authorization:1.0.0-RC8
+**Artifact:** org.eclipse.edc:management-api-authorization:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3657,7 +3676,7 @@ _None_
 
 Module `management-api-configuration`
 -------------------------------------
-**Artifact:** org.eclipse.edc:management-api-configuration:1.0.0-RC8
+**Artifact:** org.eclipse.edc:management-api-configuration:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3697,7 +3716,7 @@ _None_
 
 Module `management-api-oauth2-authentication`
 ---------------------------------------------
-**Artifact:** org.eclipse.edc:management-api-oauth2-authentication:1.0.0-RC8
+**Artifact:** org.eclipse.edc:management-api-oauth2-authentication:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3732,7 +3751,7 @@ _None_
 
 Module `management-api-schema-validator`
 ----------------------------------------
-**Artifact:** org.eclipse.edc:management-api-schema-validator:1.0.0-RC8
+**Artifact:** org.eclipse.edc:management-api-schema-validator:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3767,7 +3786,7 @@ _None_
 
 Module `micrometer-core`
 ------------------------
-**Artifact:** org.eclipse.edc:micrometer-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:micrometer-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3780,6 +3799,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.observability=true`
 
 ### Configuration
 
@@ -3800,7 +3821,7 @@ _None_
 
 Module `nats-auth-nkey`
 -----------------------
-**Artifact:** org.eclipse.edc:nats-auth-nkey:1.0.0-RC8
+**Artifact:** org.eclipse.edc:nats-auth-nkey:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3819,15 +3840,21 @@ _None_
  <p>
  The resulting {@link Options} are registered as a service and picked up by the NATS event publisher and the task
  publisher/subscriber extensions, which copy them via {@link Options.Builder#Builder(Options)} and set their own
- server URL. When no seed is configured, no service is registered and connections are made without credentials.
+ server URL.
+ <p>
+ The extension is bound to the {@link #FEATURE_KEY} feature and is only loaded if it is set to {@link #FEATURE_VALUE}.
+ Otherwise, no service is registered and connections are made without credentials. Once the extension is loaded, the
+ path to the seed file is mandatory.
 
 
+
+**Feature:** `edc.feature.nats.auth=nkey`
 
 ### Configuration
 
-| Key                            | Required | Type     | Default | Pattern | Min | Max | Description                                                                                                                            |
-| ------------------------------ | -------- | -------- | ------- | ------- | --- | --- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `edc.nats.auth.nkey.seed.path` |          | `string` | ``      |         |     |     | Path to a file containing the NKey seed used to authenticate NATS connections. When not set, connections are made without credentials. |
+| Key                            | Required | Type     | Default | Pattern | Min | Max | Description                                                                    |
+| ------------------------------ | -------- | -------- | ------- | ------- | --- | --- | ------------------------------------------------------------------------------ |
+| `edc.nats.auth.nkey.seed.path` | `*`      | `string` | ``      |         |     |     | Path to a file containing the NKey seed used to authenticate NATS connections. |
 
 #### Provided services
 - `io.nats.client.Options`
@@ -3837,7 +3864,7 @@ _None_
 
 Module `negotiation-tasks-publisher-nats`
 -----------------------------------------
-**Artifact:** org.eclipse.edc:negotiation-tasks-publisher-nats:1.0.0-RC8
+**Artifact:** org.eclipse.edc:negotiation-tasks-publisher-nats:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3846,7 +3873,12 @@ _None_
 
 ### Extensions
 #### Class: `org.eclipse.edc.controlplane.tasks.publisher.nats.NegotiationTaskNatsPublisherExtension`
-**Name:** "NegotiationTaskNatsPublisherExtension"
+**Name:** "NATS Contract Negotiation Task Publisher Extension"
+
+**Overview:** No overview provided.
+
+
+**Feature:** `edc.feature.statemachine=task`
 
 ### Configuration
 
@@ -3867,7 +3899,7 @@ _None_
 
 Module `negotiation-tasks-subscriber-nats`
 ------------------------------------------
-**Artifact:** org.eclipse.edc:negotiation-tasks-subscriber-nats:1.0.0-RC8
+**Artifact:** org.eclipse.edc:negotiation-tasks-subscriber-nats:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3876,7 +3908,12 @@ _None_
 
 ### Extensions
 #### Class: `org.eclipse.edc.virtual.controlplane.contract.negotiation.subscriber.NatsContractNegotiationSubscriberExtension`
-**Name:** "NatsContractNegotiationSubscriberExtension"
+**Name:** "NATS Contract Negotiation Task Subscriber Extension"
+
+**Overview:** No overview provided.
+
+
+**Feature:** `edc.feature.statemachine=task`
 
 ### Configuration
 
@@ -3913,7 +3950,7 @@ _None_
 
 Module `oauth2-client`
 ----------------------
-**Artifact:** org.eclipse.edc:oauth2-client:1.0.0-RC8
+**Artifact:** org.eclipse.edc:oauth2-client:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3938,7 +3975,7 @@ _None_
 
 Module `otel-monitor`
 ---------------------
-**Artifact:** org.eclipse.edc:otel-monitor:1.0.0-RC8
+**Artifact:** org.eclipse.edc:otel-monitor:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3962,7 +3999,7 @@ _None_
 
 Module `participant-context-api-v5`
 -----------------------------------
-**Artifact:** org.eclipse.edc:participant-context-api-v5:1.0.0-RC8
+**Artifact:** org.eclipse.edc:participant-context-api-v5:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -3993,7 +4030,7 @@ _None_
 
 Module `participant-context-config-api-v5`
 ------------------------------------------
-**Artifact:** org.eclipse.edc:participant-context-config-api-v5:1.0.0-RC8
+**Artifact:** org.eclipse.edc:participant-context-config-api-v5:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4022,7 +4059,7 @@ _None_
 
 Module `participant-context-config-core`
 ----------------------------------------
-**Artifact:** org.eclipse.edc:participant-context-config-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:participant-context-config-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4030,6 +4067,20 @@ Module `participant-context-config-core`
 _None_
 
 ### Extensions
+#### Class: `org.eclipse.edc.participantcontext.config.defaults.ParticipantContextConfigDefaultServicesExtension`
+**Name:** "Participant Context Config Default Services Extension"
+
+**Overview:** No overview provided.
+
+
+### Configuration_None_
+
+#### Provided services
+- `org.eclipse.edc.participantcontext.spi.config.store.ParticipantContextConfigStore`
+
+#### Referenced (injected) services
+_None_
+
 #### Class: `org.eclipse.edc.participantcontext.config.ParticipantContextConfigServicesExtension`
 **Name:** "Participant Context Config Services Extension"
 
@@ -4056,23 +4107,9 @@ _None_
 - `org.eclipse.edc.spi.monitor.Monitor` (required)
 - `java.time.Clock` (required)
 
-#### Class: `org.eclipse.edc.participantcontext.config.defaults.ParticipantContextConfigDefaultServicesExtension`
-**Name:** "Participant Context Config Default Services Extension"
-
-**Overview:** No overview provided.
-
-
-### Configuration_None_
-
-#### Provided services
-- `org.eclipse.edc.participantcontext.spi.config.store.ParticipantContextConfigStore`
-
-#### Referenced (injected) services
-_None_
-
 Module `participant-context-connector-classic-core`
 ---------------------------------------------------
-**Artifact:** org.eclipse.edc:participant-context-connector-classic-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:participant-context-connector-classic-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4123,7 +4160,7 @@ _None_
 
 Module `participant-context-connector-core`
 -------------------------------------------
-**Artifact:** org.eclipse.edc:participant-context-connector-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:participant-context-connector-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4158,7 +4195,7 @@ _None_
 
 Module `participant-context-core`
 ---------------------------------
-**Artifact:** org.eclipse.edc:participant-context-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:participant-context-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4166,20 +4203,6 @@ Module `participant-context-core`
 _None_
 
 ### Extensions
-#### Class: `org.eclipse.edc.participantcontext.ParticipantContextDefaultServicesExtension`
-**Name:** "Participant Context Default Services Extension"
-
-**Overview:** No overview provided.
-
-
-### Configuration_None_
-
-#### Provided services
-- `org.eclipse.edc.participantcontext.spi.store.ParticipantContextStore`
-
-#### Referenced (injected) services
-- `org.eclipse.edc.spi.query.CriterionOperatorRegistry` (required)
-
 #### Class: `org.eclipse.edc.participantcontext.ParticipantContextServicesExtension`
 **Name:** "Participant Context Default Services Extension"
 
@@ -4195,9 +4218,23 @@ _None_
 - `org.eclipse.edc.participantcontext.spi.store.ParticipantContextStore` (required)
 - `org.eclipse.edc.transaction.spi.TransactionContext` (required)
 
+#### Class: `org.eclipse.edc.participantcontext.ParticipantContextDefaultServicesExtension`
+**Name:** "Participant Context Default Services Extension"
+
+**Overview:** No overview provided.
+
+
+### Configuration_None_
+
+#### Provided services
+- `org.eclipse.edc.participantcontext.spi.store.ParticipantContextStore`
+
+#### Referenced (injected) services
+- `org.eclipse.edc.spi.query.CriterionOperatorRegistry` (required)
+
 Module `participantcontext-config-store-sql`
 --------------------------------------------
-**Artifact:** org.eclipse.edc:participantcontext-config-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:participantcontext-config-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4210,6 +4247,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -4230,7 +4269,7 @@ _None_
 
 Module `participantcontext-store-sql`
 -------------------------------------
-**Artifact:** org.eclipse.edc:participantcontext-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:participantcontext-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4243,6 +4282,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -4263,7 +4304,7 @@ _None_
 
 Module `partner-api-v5`
 -----------------------
-**Artifact:** org.eclipse.edc:partner-api-v5:1.0.0-RC8
+**Artifact:** org.eclipse.edc:partner-api-v5:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4293,7 +4334,7 @@ _None_
 
 Module `partner-cel`
 --------------------
-**Artifact:** org.eclipse.edc:partner-cel:1.0.0-RC8
+**Artifact:** org.eclipse.edc:partner-cel:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4321,7 +4362,7 @@ _None_
 
 Module `partner-store-sql`
 --------------------------
-**Artifact:** org.eclipse.edc:partner-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:partner-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4334,6 +4375,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -4356,7 +4399,7 @@ _None_
 
 Module `policy-definition-api`
 ------------------------------
-**Artifact:** org.eclipse.edc:policy-definition-api:1.0.0-RC8
+**Artifact:** org.eclipse.edc:policy-definition-api:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4386,7 +4429,7 @@ _None_
 
 Module `policy-definition-api-v5`
 ---------------------------------
-**Artifact:** org.eclipse.edc:policy-definition-api-v5:1.0.0-RC8
+**Artifact:** org.eclipse.edc:policy-definition-api-v5:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4416,7 +4459,7 @@ _None_
 
 Module `policy-definition-store-sql`
 ------------------------------------
-**Artifact:** org.eclipse.edc:policy-definition-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:policy-definition-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4429,6 +4472,8 @@ Module `policy-definition-store-sql`
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -4449,7 +4494,7 @@ Module `policy-definition-store-sql`
 
 Module `policy-monitor-core`
 ----------------------------
-**Artifact:** org.eclipse.edc:policy-monitor-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:policy-monitor-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4505,7 +4550,7 @@ _None_
 
 Module `policy-monitor-store-sql`
 ---------------------------------
-**Artifact:** org.eclipse.edc:policy-monitor-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:policy-monitor-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4514,7 +4559,12 @@ _None_
 
 ### Extensions
 #### Class: `org.eclipse.edc.connector.policy.monitor.store.sql.SqlPolicyMonitorStoreExtension`
-**Name:** "SqlPolicyMonitorStoreExtension"
+**Name:** "SQL policy monitor store"
+
+**Overview:** No overview provided.
+
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -4537,7 +4587,7 @@ _None_
 
 Module `runtime-core`
 ---------------------
-**Artifact:** org.eclipse.edc:runtime-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:runtime-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4545,6 +4595,39 @@ Module `runtime-core`
 _None_
 
 ### Extensions
+#### Class: `org.eclipse.edc.runtime.core.RuntimeCoreServicesExtension`
+**Name:** "Runtime Default Core Services"
+
+**Overview:** No overview provided.
+
+
+### Configuration
+
+| Key                | Required | Type     | Default         | Pattern | Min | Max | Description                                                                                                                                                |
+| ------------------ | -------- | -------- | --------------- | ------- | --- | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `edc.hostname`     | `*`      | `string` | `localhost`     |         |     |     | Runtime hostname, which e.g. is used in referer urls                                                                                                       |
+| `edc.runtime.id`   | `*`      | `string` | `<random UUID>` |         |     |     | Configures the runtime id. This should be fully or partly randomized, and need not be stable across restarts. It is recommended to leave this value blank. |
+| `edc.component.id` | `*`      | `string` | `<random UUID>` |         |     |     | Configures this component's ID. This should be a unique, stable and deterministic identifier.                                                              |
+
+#### Provided services
+- `org.eclipse.edc.spi.system.Hostname`
+- `org.eclipse.edc.http.spi.EdcHttpClient`
+- `org.eclipse.edc.spi.command.CommandHandlerRegistry`
+- `org.eclipse.edc.spi.event.EventRouter`
+- `org.eclipse.edc.transform.spi.TypeTransformerRegistry`
+- `org.eclipse.edc.validator.spi.JsonObjectValidatorRegistry`
+- `org.eclipse.edc.spi.query.CriterionOperatorRegistry`
+- `org.eclipse.edc.encryption.EncryptionAlgorithmRegistry`
+- `org.eclipse.edc.spi.system.apiversion.ApiVersionService`
+- `org.eclipse.edc.spi.telemetry.Telemetry`
+- `org.eclipse.edc.spi.system.health.HealthCheckService`
+
+#### Referenced (injected) services
+- `okhttp3.OkHttpClient` (required)
+- `dev.failsafe.RetryPolicy<okhttp3.Response>` (required)
+- `java.time.Clock` (required)
+- `org.eclipse.edc.spi.types.TypeManager` (required)
+
 #### Class: `org.eclipse.edc.runtime.core.RuntimeDefaultCoreServicesExtension`
 **Name:** "Runtime Default Core Services"
 
@@ -4577,42 +4660,17 @@ _None_
 - `dev.failsafe.RetryPolicy<T>`
 - `okhttp3.OkHttpClient`
 - `org.eclipse.edc.spi.types.TypeManager`
+- `java.time.Clock`
+- `org.eclipse.edc.spi.system.ExecutorInstrumentation`
+- `org.eclipse.edc.spi.security.Vault`
 
 #### Referenced (injected) services
 - `okhttp3.EventListener` (optional)
-
-#### Class: `org.eclipse.edc.runtime.core.RuntimeCoreServicesExtension`
-**Name:** "Runtime Default Core Services"
-
-**Overview:** No overview provided.
-
-
-### Configuration
-
-| Key            | Required | Type     | Default     | Pattern | Min | Max | Description                                          |
-| -------------- | -------- | -------- | ----------- | ------- | --- | --- | ---------------------------------------------------- |
-| `edc.hostname` | `*`      | `string` | `localhost` |         |     |     | Runtime hostname, which e.g. is used in referer urls |
-
-#### Provided services
-- `org.eclipse.edc.spi.system.Hostname`
-- `org.eclipse.edc.http.spi.EdcHttpClient`
-- `org.eclipse.edc.spi.command.CommandHandlerRegistry`
-- `org.eclipse.edc.spi.event.EventRouter`
-- `org.eclipse.edc.transform.spi.TypeTransformerRegistry`
-- `org.eclipse.edc.validator.spi.JsonObjectValidatorRegistry`
-- `org.eclipse.edc.spi.query.CriterionOperatorRegistry`
-- `org.eclipse.edc.encryption.EncryptionAlgorithmRegistry`
-- `org.eclipse.edc.spi.system.apiversion.ApiVersionService`
-
-#### Referenced (injected) services
-- `okhttp3.OkHttpClient` (required)
-- `dev.failsafe.RetryPolicy<okhttp3.Response>` (required)
-- `java.time.Clock` (required)
-- `org.eclipse.edc.spi.types.TypeManager` (required)
+- `org.eclipse.edc.participantcontext.single.spi.SingleParticipantContextSupplier` (optional)
 
 Module `schema-validation-api`
 ------------------------------
-**Artifact:** org.eclipse.edc:schema-validation-api:1.0.0-RC8
+**Artifact:** org.eclipse.edc:schema-validation-api:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4641,7 +4699,7 @@ _None_
 
 Module `schema-validation-core`
 -------------------------------
-**Artifact:** org.eclipse.edc:schema-validation-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:schema-validation-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4652,7 +4710,9 @@ _None_
 #### Class: `org.eclipse.edc.validator.registration.SchemaValidationDefaultServicesExtension`
 **Name:** "Schema Validator Registration Default Services"
 
-**Overview:** No overview provided.
+**Overview:**  Provides the {@link SchemaValidatorRegistrationService} and re-activates persisted registrations at boot so the
+ corresponding validators are wired into the {@link JsonObjectValidatorRegistry} across restarts.
+
 
 
 ### Configuration_None_
@@ -4666,7 +4726,9 @@ _None_
 #### Class: `org.eclipse.edc.validator.registration.SchemaValidationCoreExtension`
 **Name:** "Schema Validator Registration"
 
-**Overview:** No overview provided.
+**Overview:**  Provides the {@link SchemaValidatorRegistrationService} and re-activates persisted registrations at boot so the
+ corresponding validators are wired into the {@link JsonObjectValidatorRegistry} across restarts.
+
 
 
 ### Configuration_None_
@@ -4683,7 +4745,7 @@ _None_
 
 Module `schema-validation-store-sql`
 ------------------------------------
-**Artifact:** org.eclipse.edc:schema-validation-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:schema-validation-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4696,6 +4758,8 @@ Module `schema-validation-store-sql`
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -4716,7 +4780,7 @@ Module `schema-validation-store-sql`
 
 Module `secrets-api`
 --------------------
-**Artifact:** org.eclipse.edc:secrets-api:1.0.0-RC8
+**Artifact:** org.eclipse.edc:secrets-api:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4745,7 +4809,7 @@ _None_
 
 Module `security-core`
 ----------------------
-**Artifact:** org.eclipse.edc:security-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:security-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4792,7 +4856,7 @@ _None_
 
 Module `signaling-data-plane`
 -----------------------------
-**Artifact:** org.eclipse.edc:signaling-data-plane:1.0.0-RC8
+**Artifact:** org.eclipse.edc:signaling-data-plane:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4822,7 +4886,7 @@ _None_
 
 Module `sql-bootstrapper`
 -------------------------
-**Artifact:** org.eclipse.edc:sql-bootstrapper:1.0.0-RC8
+**Artifact:** org.eclipse.edc:sql-bootstrapper:1.0.0-RC9
 
 **Categories:** _sql, persistence, storage, sql, persistence, storage_
 
@@ -4835,6 +4899,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -4853,7 +4919,7 @@ _None_
 
 Module `sql-core`
 -----------------
-**Artifact:** org.eclipse.edc:sql-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:sql-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4866,6 +4932,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -4882,7 +4950,7 @@ _None_
 
 Module `sql-lease-core`
 -----------------------
-**Artifact:** org.eclipse.edc:sql-lease-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:sql-lease-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4890,23 +4958,6 @@ Module `sql-lease-core`
 _None_
 
 ### Extensions
-#### Class: `org.eclipse.edc.sql.lease.SqlLeaseStatementsExtension`
-**Name:** "SQL Lease Statements"
-
-**Overview:**  Provides the default {@link LeaseStatements}.
-
- @deprecated the lease is now stored on the entity row (see {@code org.eclipse.edc.sql.lease.StatefulEntityStatements}), this will be removed in a future release.
-
-
-
-### Configuration_None_
-
-#### Provided services
-- `org.eclipse.edc.sql.lease.spi.LeaseStatements`
-
-#### Referenced (injected) services
-_None_
-
 #### Class: `org.eclipse.edc.sql.lease.SqlLeaseCoreExtension`
 **Name:** "SQL Lease Core"
 
@@ -4915,6 +4966,8 @@ _None_
  @deprecated the lease is now stored on the entity row (see {@code org.eclipse.edc.sql.lease.StatefulEntityStatements}), this will be removed in a future release.
 
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration_None_
 
@@ -4927,9 +4980,28 @@ _None_
 - `org.eclipse.edc.sql.QueryExecutor` (required)
 - `org.eclipse.edc.sql.lease.spi.LeaseStatements` (required)
 
+#### Class: `org.eclipse.edc.sql.lease.SqlLeaseStatementsExtension`
+**Name:** "SQL Lease Statements"
+
+**Overview:**  Provides the default {@link LeaseStatements}.
+
+ @deprecated the lease is now stored on the entity row (see {@code org.eclipse.edc.sql.lease.StatefulEntityStatements}), this will be removed in a future release.
+
+
+
+**Feature:** `edc.feature.persistence=postgres`
+
+### Configuration_None_
+
+#### Provided services
+- `org.eclipse.edc.sql.lease.spi.LeaseStatements`
+
+#### Referenced (injected) services
+_None_
+
 Module `sql-pool-apache-commons`
 --------------------------------
-**Artifact:** org.eclipse.edc:sql-pool-apache-commons:1.0.0-RC8
+**Artifact:** org.eclipse.edc:sql-pool-apache-commons:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4942,6 +5014,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -4970,7 +5044,7 @@ _None_
 
 Module `target-node-directory-sql`
 ----------------------------------
-**Artifact:** org.eclipse.edc:target-node-directory-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:target-node-directory-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -4983,6 +5057,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -5003,7 +5079,7 @@ _None_
 
 Module `task-core`
 ------------------
-**Artifact:** org.eclipse.edc:task-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:task-core:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -5016,6 +5092,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.statemachine=task`
 
 ### Configuration_None_
 
@@ -5031,6 +5109,8 @@ _None_
 **Overview:** No overview provided.
 
 
+**Feature:** `edc.feature.statemachine=task`
+
 ### Configuration_None_
 
 #### Provided services
@@ -5044,7 +5124,7 @@ _None_
 
 Module `task-store-sql`
 -----------------------
-**Artifact:** org.eclipse.edc:task-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:task-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -5057,6 +5137,8 @@ _None_
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -5077,7 +5159,7 @@ _None_
 
 Module `tasks-tck-extension`
 ----------------------------
-**Artifact:** org.eclipse.edc:tasks-tck-extension:1.0.0-RC8
+**Artifact:** org.eclipse.edc:tasks-tck-extension:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -5085,6 +5167,43 @@ Module `tasks-tck-extension`
 _None_
 
 ### Extensions
+#### Class: `org.eclipse.edc.tasks.tck.dsp.transfer.TckDataPlaneExtension`
+**Name:** "TckDataPlaneExtension"
+
+**Overview:**  Loads customizations and seed data for the TCK.
+
+
+
+### Configuration_None_
+
+#### Provided services
+- `org.eclipse.edc.connector.controlplane.transfer.spi.flow.DataFlowController`
+
+#### Referenced (injected) services
+_None_
+
+#### Class: `org.eclipse.edc.tasks.tck.dsp.guard.TckGuardExtension`
+**Name:** "TckGuardExtension"
+
+**Overview:**  Loads customizations and seed data for the TCK.
+
+
+
+### Configuration_None_
+
+#### Provided services
+- `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.ContractNegotiationPendingGuard`
+- `org.eclipse.edc.connector.controlplane.transfer.spi.TransferProcessPendingGuard`
+
+#### Referenced (injected) services
+- `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.store.ContractNegotiationStore` (required)
+- `org.eclipse.edc.connector.controlplane.transfer.spi.store.TransferProcessStore` (required)
+- `org.eclipse.edc.transaction.spi.TransactionContext` (required)
+- `org.eclipse.edc.spi.event.EventRouter` (required)
+- `org.eclipse.edc.spi.monitor.Monitor` (required)
+- `org.eclipse.edc.controlplane.tasks.TaskService` (required)
+- `java.time.Clock` (required)
+
 #### Class: `org.eclipse.edc.tasks.tck.dsp.controller.TckControllerExtension`
 **Name:** "TckControllerExtension"
 
@@ -5111,28 +5230,6 @@ _None_
 - `org.eclipse.edc.participantcontext.spi.service.ParticipantContextService` (required)
 - `org.eclipse.edc.spi.monitor.Monitor` (required)
 
-#### Class: `org.eclipse.edc.tasks.tck.dsp.guard.TckGuardExtension`
-**Name:** "TckGuardExtension"
-
-**Overview:**  Loads customizations and seed data for the TCK.
-
-
-
-### Configuration_None_
-
-#### Provided services
-- `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.ContractNegotiationPendingGuard`
-- `org.eclipse.edc.connector.controlplane.transfer.spi.TransferProcessPendingGuard`
-
-#### Referenced (injected) services
-- `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.store.ContractNegotiationStore` (required)
-- `org.eclipse.edc.connector.controlplane.transfer.spi.store.TransferProcessStore` (required)
-- `org.eclipse.edc.transaction.spi.TransactionContext` (required)
-- `org.eclipse.edc.spi.event.EventRouter` (required)
-- `org.eclipse.edc.spi.monitor.Monitor` (required)
-- `org.eclipse.edc.controlplane.tasks.TaskService` (required)
-- `java.time.Clock` (required)
-
 #### Class: `org.eclipse.edc.tasks.tck.dsp.setup.TckSetupExtension`
 **Name:** "DSP TCK Setup"
 
@@ -5158,24 +5255,9 @@ _None_
 - `org.eclipse.edc.participantcontext.spi.config.service.ParticipantContextConfigService` (required)
 - `org.eclipse.edc.spi.monitor.Monitor` (required)
 
-#### Class: `org.eclipse.edc.tasks.tck.dsp.transfer.TckDataPlaneExtension`
-**Name:** "TckDataPlaneExtension"
-
-**Overview:**  Loads customizations and seed data for the TCK.
-
-
-
-### Configuration_None_
-
-#### Provided services
-- `org.eclipse.edc.connector.controlplane.transfer.spi.flow.DataFlowController`
-
-#### Referenced (injected) services
-_None_
-
 Module `tck-extension`
 ----------------------
-**Artifact:** org.eclipse.edc:tck-extension:1.0.0-RC8
+**Artifact:** org.eclipse.edc:tck-extension:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -5196,43 +5278,6 @@ _None_
 - `org.eclipse.edc.spi.iam.IdentityService`
 - `org.eclipse.edc.protocol.spi.DefaultParticipantIdExtractionFunction`
 - `org.eclipse.edc.controlplane.iam.AudienceResolver`
-
-#### Referenced (injected) services
-_None_
-
-#### Class: `org.eclipse.edc.tck.dsp.setup.TckSetupExtension`
-**Name:** "DSP TCK Setup"
-
-**Overview:**  Loads customizations and seed data for the TCK.
-
-
-
-### Configuration
-
-| Key                          | Required | Type     | Default                | Pattern | Min | Max | Description                                                     |
-| ---------------------------- | -------- | -------- | ---------------------- | ------- | --- | --- | --------------------------------------------------------------- |
-| `edc.participant.context.id` | `*`      | `string` | `participantContextId` |         |     |     | Configures the participant context id for the tck suite runtime |
-
-#### Provided services
-_None_
-
-#### Referenced (injected) services
-- `org.eclipse.edc.connector.controlplane.asset.spi.index.AssetIndex` (required)
-- `org.eclipse.edc.connector.controlplane.services.spi.policydefinition.PolicyDefinitionService` (required)
-- `org.eclipse.edc.connector.controlplane.services.spi.contractdefinition.ContractDefinitionService` (required)
-- `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.store.ContractNegotiationStore` (required)
-
-#### Class: `org.eclipse.edc.tck.dsp.transfer.TckDataPlaneExtension`
-**Name:** "TckDataPlaneExtension"
-
-**Overview:**  Loads customizations and seed data for the TCK.
-
-
-
-### Configuration_None_
-
-#### Provided services
-- `org.eclipse.edc.connector.controlplane.transfer.spi.flow.DataFlowController`
 
 #### Referenced (injected) services
 _None_
@@ -5282,9 +5327,46 @@ _None_
 - `org.eclipse.edc.spi.event.EventRouter` (required)
 - `org.eclipse.edc.spi.monitor.Monitor` (required)
 
+#### Class: `org.eclipse.edc.tck.dsp.setup.TckSetupExtension`
+**Name:** "DSP TCK Setup"
+
+**Overview:**  Loads customizations and seed data for the TCK.
+
+
+
+### Configuration
+
+| Key                          | Required | Type     | Default                | Pattern | Min | Max | Description                                                     |
+| ---------------------------- | -------- | -------- | ---------------------- | ------- | --- | --- | --------------------------------------------------------------- |
+| `edc.participant.context.id` | `*`      | `string` | `participantContextId` |         |     |     | Configures the participant context id for the tck suite runtime |
+
+#### Provided services
+_None_
+
+#### Referenced (injected) services
+- `org.eclipse.edc.connector.controlplane.asset.spi.index.AssetIndex` (required)
+- `org.eclipse.edc.connector.controlplane.services.spi.policydefinition.PolicyDefinitionService` (required)
+- `org.eclipse.edc.connector.controlplane.services.spi.contractdefinition.ContractDefinitionService` (required)
+- `org.eclipse.edc.connector.controlplane.contract.spi.negotiation.store.ContractNegotiationStore` (required)
+
+#### Class: `org.eclipse.edc.tck.dsp.transfer.TckDataPlaneExtension`
+**Name:** "TckDataPlaneExtension"
+
+**Overview:**  Loads customizations and seed data for the TCK.
+
+
+
+### Configuration_None_
+
+#### Provided services
+- `org.eclipse.edc.connector.controlplane.transfer.spi.flow.DataFlowController`
+
+#### Referenced (injected) services
+_None_
+
 Module `token-core`
 -------------------
-**Artifact:** org.eclipse.edc:token-core:1.0.0-RC8
+**Artifact:** org.eclipse.edc:token-core:1.0.0-RC9
 
 **Categories:** _token, security, auth, token, security, auth_
 
@@ -5314,7 +5396,7 @@ _None_
 
 Module `transaction-local`
 --------------------------
-**Artifact:** org.eclipse.edc:transaction-local:1.0.0-RC8
+**Artifact:** org.eclipse.edc:transaction-local:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -5340,7 +5422,7 @@ _None_
 
 Module `transfer-process-api`
 -----------------------------
-**Artifact:** org.eclipse.edc:transfer-process-api:1.0.0-RC8
+**Artifact:** org.eclipse.edc:transfer-process-api:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -5370,7 +5452,7 @@ _None_
 
 Module `transfer-process-api-v5`
 --------------------------------
-**Artifact:** org.eclipse.edc:transfer-process-api-v5:1.0.0-RC8
+**Artifact:** org.eclipse.edc:transfer-process-api-v5:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -5402,7 +5484,7 @@ _None_
 
 Module `transfer-process-store-sql`
 -----------------------------------
-**Artifact:** org.eclipse.edc:transfer-process-store-sql:1.0.0-RC8
+**Artifact:** org.eclipse.edc:transfer-process-store-sql:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -5415,6 +5497,8 @@ Module `transfer-process-store-sql`
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.persistence=postgres`
 
 ### Configuration
 
@@ -5437,7 +5521,7 @@ Module `transfer-process-store-sql`
 
 Module `transfer-tasks-publisher-nats`
 --------------------------------------
-**Artifact:** org.eclipse.edc:transfer-tasks-publisher-nats:1.0.0-RC8
+**Artifact:** org.eclipse.edc:transfer-tasks-publisher-nats:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -5446,7 +5530,12 @@ _None_
 
 ### Extensions
 #### Class: `org.eclipse.edc.controlplane.tasks.publisher.nats.TransferTaskNatsPublisherExtension`
-**Name:** "TransferTaskNatsPublisherExtension"
+**Name:** "NATS Transfer Task Publisher Extension"
+
+**Overview:** No overview provided.
+
+
+**Feature:** `edc.feature.statemachine=task`
 
 ### Configuration
 
@@ -5467,7 +5556,7 @@ _None_
 
 Module `transfer-tasks-subscriber-nats`
 ---------------------------------------
-**Artifact:** org.eclipse.edc:transfer-tasks-subscriber-nats:1.0.0-RC8
+**Artifact:** org.eclipse.edc:transfer-tasks-subscriber-nats:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -5476,7 +5565,12 @@ _None_
 
 ### Extensions
 #### Class: `org.eclipse.edc.virtual.controlplane.transfer.subscriber.nats.NatsTransferProcessTaskSubscriberExtension`
-**Name:** "NatsTransferProcessTaskSubscriberExtension"
+**Name:** "NATS Transfer Task Subscriber Extension"
+
+**Overview:** No overview provided.
+
+
+**Feature:** `edc.feature.statemachine=task`
 
 ### Configuration
 
@@ -5513,7 +5607,7 @@ _None_
 
 Module `vault-hashicorp`
 ------------------------
-**Artifact:** org.eclipse.edc:vault-hashicorp:1.0.0-RC8
+**Artifact:** org.eclipse.edc:vault-hashicorp:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -5521,11 +5615,70 @@ Module `vault-hashicorp`
 _None_
 
 ### Extensions
+#### Class: `org.eclipse.edc.vault.hashicorp.auth.HashicorpVaultAuthenticationExtension`
+**Name:** "Hashicorp Vault Authentication"
+
+**Overview:** No overview provided.
+
+
+**Feature:** `edc.feature.vault=hashicorp`
+
+### Configuration
+
+| Key                                                       | Required | Type     | Default       | Pattern | Min | Max | Description                                                                                                                                      |
+| --------------------------------------------------------- | -------- | -------- | ------------- | ------- | --- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `edc.vault.hashicorp.token`                               |          | `string` | ``            |         |     |     | The token used to access the Hashicorp Vault. Only required if static token authentication is used.                                              |
+| `edc.vault.hashicorp.url`                                 |          | `string` | ``            |         |     |     | The URL of the Hashicorp Vault. Required if token-exchange authentication is used.                                                               |
+| `edc.vault.hashicorp.auth.tokenexchange.url`              |          | `string` | ``            |         |     |     | URL of the token-exchange service (e.g. jwtlet) used to exchange the workload token for a participant-scoped token                               |
+| `edc.vault.hashicorp.auth.tokenexchange.subjecttokenpath` |          | `string` | ``            |         |     |     | Path to the file holding the projected workload (ServiceAccount) token used as the subject token in the exchange                                 |
+| `edc.vault.hashicorp.auth.tokenexchange.audience`         | `*`      | `string` | `edcv`        |         |     |     | The audience requested for the exchanged token. Must match the token-exchange service's configured audience.                                     |
+| `edc.vault.hashicorp.auth.tokenexchange.scope`            | `*`      | `string` | `read`        |         |     |     | The abstract scope (tier) requested for the exchanged token                                                                                      |
+| `edc.vault.hashicorp.auth.tokenexchange.resource`         |          | `string` | ``            |         |     |     | The resource (participant context id) used for the default vault partition. Only relevant when token exchange is used for the default partition. |
+| `edc.vault.hashicorp.auth.jwt.role`                       | `*`      | `string` | `participant` |         |     |     | The Hashicorp Vault JWT auth method role to authenticate with                                                                                    |
+
+#### Provided services
+- `org.eclipse.edc.vault.hashicorp.spi.auth.HashicorpVaultTokenProviderFactory`
+
+#### Referenced (injected) services
+- `org.eclipse.edc.http.spi.EdcHttpClient` (optional)
+
+#### Class: `org.eclipse.edc.vault.hashicorp.health.HashicorpVaultHealthExtension`
+**Name:** "Hashicorp Vault Health"
+
+**Overview:** No overview provided.
+
+
+**Feature:** `edc.feature.vault=hashicorp`
+
+### Configuration
+
+| Key                                                | Required | Type     | Default          | Pattern | Min | Max | Description                                                                                                                        |
+| -------------------------------------------------- | -------- | -------- | ---------------- | ------- | --- | --- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `edc.vault.hashicorp.url`                          | `*`      | `string` | ``               |         |     |     | The URL of the Hashicorp Vault                                                                                                     |
+| `edc.vault.hashicorp.health.check.enabled`         | `*`      | `string` | `true`           |         |     |     | Whether or not the vault health check is enabled                                                                                   |
+| `edc.vault.hashicorp.api.health.check.path`        | `*`      | `string` | `/v1/sys/health` |         |     |     | The URL path of the vault's /health endpoint                                                                                       |
+| `edc.vault.hashicorp.health.check.standby.ok`      | `*`      | `string` | `false`          |         |     |     | Specifies if being a standby should still return the active status code instead of the standby status code                         |
+| `edc.vault.hashicorp.token.scheduledrenew.enabled` | `*`      | `string` | `true`           |         |     |     | Whether the automatic token renewal process will be triggered or not. Should be disabled only for development and testing purposes |
+| `edc.vault.hashicorp.token.ttl`                    | `*`      | `string` | `300`            |         |     |     | The time-to-live (ttl) value of the Hashicorp Vault token in seconds                                                               |
+| `edc.vault.hashicorp.token.renew-buffer`           | `*`      | `string` | `30`             |         |     |     | The renew buffer of the Hashicorp Vault token in seconds                                                                           |
+| `edc.vault.hashicorp.api.secret.path`              | `*`      | `string` | `/v1/secret`     |         |     |     | The URL path of the vault's /secret endpoint                                                                                       |
+| `edc.vault.hashicorp.folder`                       |          | `string` | ``               |         |     |     | The path of the folder that the secret is stored in, relative to VAULT_FOLDER_PATH                                                 |
+| `edc.vault.hashicorp.allowfallback`                | `*`      | `string` | `true`           |         |     |     | Allow fallback to default vault partition if vault partitioning is not set up                                                      |
+
+#### Provided services
+_None_
+
+#### Referenced (injected) services
+- `org.eclipse.edc.spi.system.health.HealthCheckService` (required)
+- `org.eclipse.edc.vault.hashicorp.client.HashicorpVaultHealthService` (required)
+
 #### Class: `org.eclipse.edc.vault.hashicorp.HashicorpVaultExtension`
 **Name:** "Hashicorp Vault"
 
 **Overview:** No overview provided.
 
+
+**Feature:** `edc.feature.vault=hashicorp`
 
 ### Configuration
 
@@ -5554,62 +5707,9 @@ _None_
 - `org.eclipse.edc.participantcontext.spi.config.ParticipantContextConfig` (required)
 - `org.eclipse.edc.participantcontext.spi.config.validation.ParticipantContextConfigValidatorRegistry` (required)
 
-#### Class: `org.eclipse.edc.vault.hashicorp.health.HashicorpVaultHealthExtension`
-**Name:** "Hashicorp Vault Health"
-
-**Overview:** No overview provided.
-
-
-### Configuration
-
-| Key                                                | Required | Type     | Default          | Pattern | Min | Max | Description                                                                                                                        |
-| -------------------------------------------------- | -------- | -------- | ---------------- | ------- | --- | --- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `edc.vault.hashicorp.url`                          | `*`      | `string` | ``               |         |     |     | The URL of the Hashicorp Vault                                                                                                     |
-| `edc.vault.hashicorp.health.check.enabled`         | `*`      | `string` | `true`           |         |     |     | Whether or not the vault health check is enabled                                                                                   |
-| `edc.vault.hashicorp.api.health.check.path`        | `*`      | `string` | `/v1/sys/health` |         |     |     | The URL path of the vault's /health endpoint                                                                                       |
-| `edc.vault.hashicorp.health.check.standby.ok`      | `*`      | `string` | `false`          |         |     |     | Specifies if being a standby should still return the active status code instead of the standby status code                         |
-| `edc.vault.hashicorp.token.scheduledrenew.enabled` | `*`      | `string` | `true`           |         |     |     | Whether the automatic token renewal process will be triggered or not. Should be disabled only for development and testing purposes |
-| `edc.vault.hashicorp.token.ttl`                    | `*`      | `string` | `300`            |         |     |     | The time-to-live (ttl) value of the Hashicorp Vault token in seconds                                                               |
-| `edc.vault.hashicorp.token.renew-buffer`           | `*`      | `string` | `30`             |         |     |     | The renew buffer of the Hashicorp Vault token in seconds                                                                           |
-| `edc.vault.hashicorp.api.secret.path`              | `*`      | `string` | `/v1/secret`     |         |     |     | The URL path of the vault's /secret endpoint                                                                                       |
-| `edc.vault.hashicorp.folder`                       |          | `string` | ``               |         |     |     | The path of the folder that the secret is stored in, relative to VAULT_FOLDER_PATH                                                 |
-| `edc.vault.hashicorp.allowfallback`                | `*`      | `string` | `true`           |         |     |     | Allow fallback to default vault partition if vault partitioning is not set up                                                      |
-
-#### Provided services
-_None_
-
-#### Referenced (injected) services
-- `org.eclipse.edc.spi.system.health.HealthCheckService` (required)
-- `org.eclipse.edc.vault.hashicorp.client.HashicorpVaultHealthService` (required)
-
-#### Class: `org.eclipse.edc.vault.hashicorp.auth.HashicorpVaultAuthenticationExtension`
-**Name:** "Hashicorp Vault Authentication"
-
-**Overview:** No overview provided.
-
-
-### Configuration
-
-| Key                                                       | Required | Type     | Default       | Pattern | Min | Max | Description                                                                                                                                      |
-| --------------------------------------------------------- | -------- | -------- | ------------- | ------- | --- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `edc.vault.hashicorp.token`                               |          | `string` | ``            |         |     |     | The token used to access the Hashicorp Vault. Only required if static token authentication is used.                                              |
-| `edc.vault.hashicorp.url`                                 |          | `string` | ``            |         |     |     | The URL of the Hashicorp Vault. Required if token-exchange authentication is used.                                                               |
-| `edc.vault.hashicorp.auth.tokenexchange.url`              |          | `string` | ``            |         |     |     | URL of the token-exchange service (e.g. jwtlet) used to exchange the workload token for a participant-scoped token                               |
-| `edc.vault.hashicorp.auth.tokenexchange.subjecttokenpath` |          | `string` | ``            |         |     |     | Path to the file holding the projected workload (ServiceAccount) token used as the subject token in the exchange                                 |
-| `edc.vault.hashicorp.auth.tokenexchange.audience`         | `*`      | `string` | `edcv`        |         |     |     | The audience requested for the exchanged token. Must match the token-exchange service's configured audience.                                     |
-| `edc.vault.hashicorp.auth.tokenexchange.scope`            | `*`      | `string` | `read`        |         |     |     | The abstract scope (tier) requested for the exchanged token                                                                                      |
-| `edc.vault.hashicorp.auth.tokenexchange.resource`         |          | `string` | ``            |         |     |     | The resource (participant context id) used for the default vault partition. Only relevant when token exchange is used for the default partition. |
-| `edc.vault.hashicorp.auth.jwt.role`                       | `*`      | `string` | `participant` |         |     |     | The Hashicorp Vault JWT auth method role to authenticate with                                                                                    |
-
-#### Provided services
-- `org.eclipse.edc.vault.hashicorp.spi.auth.HashicorpVaultTokenProviderFactory`
-
-#### Referenced (injected) services
-- `org.eclipse.edc.http.spi.EdcHttpClient` (optional)
-
 Module `verifiable-credentials`
 -------------------------------
-**Artifact:** org.eclipse.edc:verifiable-credentials:1.0.0-RC8
+**Artifact:** org.eclipse.edc:verifiable-credentials:1.0.0-RC9
 
 **Categories:** _None_
 
@@ -5625,11 +5725,12 @@ _None_
 
 ### Configuration
 
-| Key                                                 | Required | Type     | Default  | Pattern | Min | Max | Description                                                                                                                                                                                 |
-| --------------------------------------------------- | -------- | -------- | -------- | ------- | --- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `edc.iam.credential.revocation.cache.validity`      | `*`      | `string` | `900000` |         |     |     | Validity period of cached StatusList2021 credential entries in milliseconds.                                                                                                                |
-| `edc.iam.credential.revocation.mimetype`            | `*`      | `string` | `*/*`    |         |     |     | A comma-separated list of accepted content types of the revocation list credential.                                                                                                         |
-| `edc.iam.credential.revocation.unknowntypes.ignore` | `*`      | `string` | `false`  |         |     |     | If true, a credentialStatus whose type has no registered revocation service is not checked and the credential is considered not revoked. If false (default), such credentials are rejected. |
+| Key                                                   | Required | Type     | Default  | Pattern | Min | Max | Description                                                                                                                                                                                                   |
+| ----------------------------------------------------- | -------- | -------- | -------- | ------- | --- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `edc.iam.credential.revocation.cache.validity`        | `*`      | `string` | `900000` |         |     |     | Validity period of cached StatusList2021 credential entries in milliseconds.                                                                                                                                  |
+| `edc.iam.credential.revocation.mimetype`              | `*`      | `string` | `*/*`    |         |     |     | A comma-separated list of accepted content types of the revocation list credential.                                                                                                                           |
+| `edc.iam.credential.revocation.bitstring.entries.min` | `*`      | `string` | `131072` |         |     |     | Minimum number of entries of a Bitstring status list, shorter lists are rejected. The W3C Bitstring Status List specification requires 131072 unless an ecosystem specification sets a different lower bound. |
+| `edc.iam.credential.revocation.unknowntypes.ignore`   | `*`      | `string` | `false`  |         |     |     | If true, a credentialStatus whose type has no registered revocation service is not checked and the credential is considered not revoked. If false (default), such credentials are rejected.                   |
 
 #### Provided services
 - `org.eclipse.edc.iam.verifiablecredentials.spi.model.RevocationServiceRegistry`
@@ -5642,7 +5743,7 @@ _None_
 
 Module `version-api`
 --------------------
-**Artifact:** org.eclipse.edc:version-api:1.0.0-RC8
+**Artifact:** org.eclipse.edc:version-api:1.0.0-RC9
 
 **Categories:** _None_
 
