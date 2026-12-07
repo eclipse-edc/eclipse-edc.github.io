@@ -174,12 +174,20 @@ and how it authenticates the data plane's notifications:
   sends the `clientSecret` itself: `clientSecretAlias` is set by the control plane and rejected in a registration.
 - `oauth2_token_exchange` (`data-plane-signaling-oauth2-token-exchange`): the control plane exchanges its workload
   credential (by default the Kubernetes service account token, `edc.dps.oauth2.tokenexchange.subjecttokenpath`) for a
-  token at `tokenExchangeEndpoint`, for the `resource` of the profile; the notifications are validated against the
-  `issuer` and `jwksUri` of the profile. All four properties are required, and inline `jwks` are not permitted.
+  token at the token exchange broker, for the resource of the data plane's participant context; the notifications are
+  validated against the issuer and the JWKS of the broker. The broker is configured on the control plane
+  (`edc.dps.oauth2.tokenexchange.endpoint`, `.issuer` and `.jwksuri`), and the resource is resolved from the template
+  `edc.dps.oauth2.tokenexchange.resource` (default `{participantContextId}`). The profile still carries
+  `tokenExchangeEndpoint`, `issuer` and `jwksUri`, as the DPS profile requires, and they must name the configured broker;
+  its `resource`, if set, must be the resolved one. Inline `jwks` are not permitted. With
+  `edc.dps.oauth2.tokenexchange.broker.enforce=false`, the broker and the resource are taken from the profile instead,
+  and all four properties are required (see
+  [Securing the Signaling API](../../../for-adopters/data-plane/_index.md#securing-the-signaling-api)).
 
 The registration APIs validate the profile before registering the data plane: the registration is rejected with `400`
 when no `SignalingAuthorization` is registered for the profile type, or when the profile is invalid for its type. An
-extension that adds a profile type checks its profiles in `SignalingAuthorization#validate`, which can also log a
+extension that adds a profile type checks its profiles in
+`SignalingAuthorization#validate(participantContextId, dataPlaneId, profile)`, which can also log a
 warning for a profile that is valid but weakens the authorization. If its profiles carry secrets, it moves them out of
 the stored profile in `SignalingAuthorization#prepare` (e.g. into the vault), resolves them in
 `SignalingAuthorization#evaluate(participantContextId, profile)`, and removes them in `SignalingAuthorization#release`

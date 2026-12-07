@@ -103,6 +103,26 @@ participant context, not with the registration in the database. The vault must t
 registers, otherwise the registration fails. Registrations made with earlier versions move their secret to the vault the
 next time the data plane registers.
 
+With an `oauth2_token_exchange` profile, the control plane presents its workload credential (by default the Kubernetes
+service account token) to a token exchange broker, and requests a token for the participant context of the data plane.
+The broker and the requested resource are part of the control plane's configuration, not of the registration:
+
+| Setting                                        | Description                                                                                                                                                    |
+|------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `edc.dps.oauth2.tokenexchange.endpoint`        | The token exchange endpoint of the broker.                                                                                                                     |
+| `edc.dps.oauth2.tokenexchange.issuer`          | The issuer of the tokens minted by the broker.                                                                                                                 |
+| `edc.dps.oauth2.tokenexchange.jwksuri`         | The JWKS endpoint of the broker.                                                                                                                               |
+| `edc.dps.oauth2.tokenexchange.resource`        | The resource requested for a data plane, default `{participantContextId}`. It must contain `{participantContextId}`, which is replaced by the data plane's participant context. |
+| `edc.dps.oauth2.tokenexchange.broker.enforce`  | Default `true`. Set it to `false` to take the broker and the resource from the registration instead.                                                         |
+
+The three broker settings are set together, otherwise the control plane doesn't start. A registration whose profile
+names another broker, or a `resource` other than the resolved one, is rejected with `400`; without the broker settings,
+no `oauth2_token_exchange` data plane can be registered or signaled. The broker coordinates in the profile must equal
+the configured ones exactly, so whoever registers the data planes must use the same values. With
+`edc.dps.oauth2.tokenexchange.broker.enforce=false`, the control plane sends its workload credential to the endpoint
+named by each registration and logs a warning at startup: use it only when the data planes are registered by trusted
+parties.
+
 Expose the Signaling API only on the internal network. Register the data planes with an authorization profile when the
 Signaling API can be reached from outside that network, or when the data planes of several participant contexts share
 it, as in a multi-tenant deployment.
