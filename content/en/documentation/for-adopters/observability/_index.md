@@ -237,8 +237,10 @@ Changes to the configuration apply immediately, as the callbacks are not stored 
 ## 5. Publishing events to NATS
 
 The `events-nats` extension publishes every event of the runtime to a [NATS JetStream](https://docs.nats.io/nats-concepts/jetstream)
-stream, from which any number of applications can consume them. It is not part of the BOMs: add the module
-`org.eclipse.edc:events-nats` to the runtime.
+stream, from which any number of applications can consume them. It is only part of the `controlplane-all-in-one`
+distribution: add the module `org.eclipse.edc:events-nats` to the runtime otherwise. In both cases it is only loaded with
+`edc.feature.events=nats` (see
+[Selecting features through configuration](../distributions-deployment-operations/_index.md#selecting-features-through-configuration)).
 
 | Setting | Default | Description |
 |---|---|---|
@@ -256,8 +258,9 @@ Each event is published asynchronously, on the subject `events.<event name>`, e.
 `data` the event payload. The message headers carry the trace context of the event (see [Tracing](#tracing)).
 Publishing errors are logged, not retried: use callbacks when every event must be delivered.
 
-To authenticate with an NKey, add the module `nats-auth-nkey` and set `edc.nats.auth.nkey.seed.path` to the file holding
-the seed; the same credentials are used for all the NATS connections of the runtime.
+To authenticate with an NKey, add the module `nats-auth-nkey`, set `edc.feature.nats.auth=nkey` and set
+`edc.nats.auth.nkey.seed.path` to the file holding the seed; the same credentials are used for all the NATS connections
+of the runtime.
 
 ## Choosing the right approach
 
@@ -372,7 +375,9 @@ noticeably. Sample traces (`otel.traces.sampler`) in production.
 The Micrometer extensions `micrometer-core`, `jetty-micrometer` and `jersey-micrometer` collect JVM, HTTP client,
 executor, Jetty and Jersey metrics, see [Instrumentation with Micrometer](../../for-contributors/metrics.md). Add them,
 together with `otel-monitor`, with the `controlplane-feature-observability-bom`, which works with both the single and the
-multi-participant control planes.
+multi-participant control planes. The Micrometer extensions are only loaded with `edc.feature.observability=true`
+(see [Selecting features through configuration](../distributions-deployment-operations/_index.md#selecting-features-through-configuration)):
+without it, no metrics are recorded. `otel-monitor` is not affected.
 
 The Jersey metrics measure the requests of the `default` API context; list the contexts to measure in
 `edc.metrics.jersey.contexts`, e.g. `management,protocol,signaling`, or `*` for all of them.

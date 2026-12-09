@@ -18,7 +18,17 @@ weight: 30
 <!-- TOC -->
 
 By default, the `in-memory` stores are provided by the dependency injection, the `sql` implementations can be used by
-simply registering the relative extensions (e.g. `asset-index-sql`, `contract-negotiation-store-sql`, ...).
+registering the relative extensions (e.g. `asset-index-sql`, `contract-negotiation-store-sql`, ...) and setting
+`edc.feature.persistence=postgres`. The SQL extensions are bound to this feature (see
+[Extension Model](./runtime/extension-model.md#4-binding-an-extension-to-a-feature)): without it, they are not loaded and
+the runtime silently uses the in-memory stores. A custom SQL store should be bound to the same feature:
+
+```java
+@Extension(value = "SQL some object store", featureKey = "edc.feature.persistence", featureValue = "postgres")
+public class SqlSomeObjectStoreExtension implements ServiceExtension {
+    // ...
+}
+```
 
 ## 1. Configuring DataSources
 

@@ -13,6 +13,7 @@ In the Maven/Gradle world, _bills-of-material_ are meta-modules with the sole pu
 - `controlplane-virtual-base-bom`: base BOM for a multi-participant ("virtual") control plane, with the v5 Management API, [participant contexts](../control-plane/participant-contexts/_index.md), dataspace profiles, CEL and partners, and task-based state machines
 - `controlplane-virtual-poll-base-bom`: the same, with the poll-based state machines instead of the task-based ones
 - `controlplane-virtual-feature-sql-bom`, `controlplane-virtual-feature-dcp-bom`, `controlplane-virtual-feature-nats-bom`: SQL persistence, DCP, and the NATS publishers and subscribers of the task-based state machines for the multi-participant control plane
+- `controlplane-all-in-one`: the multi-participant control plane with all major features on the classpath: both state machines, SQL persistence, the HashiCorp Vault, NATS event publishing and NKey authentication, and observability. Which of them are loaded is [selected through configuration](#selecting-features-through-configuration)
 
 The single participant and the multi-participant BOMs can't be combined in one runtime.
 
@@ -33,6 +34,47 @@ The single participant and the multi-participant BOMs can't be combined in one r
 - `issuerservice-base-bom`, `issuerservice-bom`, `issuerservice-oauth2-bom`: the same for the IssuerService
 
 In addition, most components also provide a `*-feature-sql-bom` BOM, which simply adds SQL persistence for all related entities, for example Assets, ContractDefinitions, etc. in the control plane BOM.
+
+## Selecting features through configuration
+
+Putting a module on the classpath is not always enough to use it. Some extensions are bound to a _feature_ (see
+[Extension Model](../../for-contributors/runtime/extension-model.md#4-binding-an-extension-to-a-feature)) and are only
+loaded if the runtime configuration selects them, with an `edc.feature.*` key. This is how one distribution, such as
+`controlplane-all-in-one`, can contain several implementations of a feature and leave the choice to configuration.
+
+| Feature key | Value | Loads | Without the key |
+|---|---|---|---|
+| `edc.feature.persistence` | `postgres` | the SQL stores, and the SQL core, schema bootstrapper, lease and connection pool extensions | in-memory stores |
+| `edc.feature.vault` | `hashicorp` | the HashiCorp Vault extensions (`vault-hashicorp`) | in-memory vault |
+| `edc.feature.statemachine` | `polling` | the poll-based state machines (`TransferManagerExtension`, `ContractManagerExtension`) | loaded by default |
+| `edc.feature.statemachine` | `task` | the [task-based state machines](../control-plane/task-based-state-machines/_index.md): task core, task executors, NATS task publishers and subscribers | not loaded |
+| `edc.feature.events` | `nats` | [NATS event publishing](../observability/_index.md#5-publishing-events-to-nats) (`events-nats`) | no events published to NATS |
+| `edc.feature.nats.auth` | `nkey` | NKey authentication of all NATS connections (`nats-auth-nkey`) | NATS connections without credentials |
+| `edc.feature.observability` | `true` | the Micrometer extensions: core, Jetty and Jersey metrics | no metrics recorded |
+
+The keys are read from the runtime configuration (configuration file, environment variables, e.g.
+`EDC_FEATURE_PERSISTENCE=postgres`, or system properties), never from the vault or from the configuration of a
+participant context. Keep in mind that:
+
+- **the keys are required whenever the modules are present**, not only in the all-in-one distribution. A runtime that
+  contains the SQL modules but doesn't set `edc.feature.persistence=postgres` starts with the in-memory stores
+  _without reporting an error_; the same holds for the HashiCorp Vault and `edc.feature.vault=hashicorp`. Runtimes
+  that were built before feature bindings existed must add these keys when they upgrade.
+- **a value that no extension on the classpath declares fails the startup**, e.g. a misspelled value, or
+  `edc.feature.statemachine=polling` on a runtime that only contains the task-based state machines. To turn a feature
+  off, leave its key out: `edc.feature.observability=false` is not a valid value.
+- **a selected feature is not optional**: if its configuration is missing or its infrastructure is unreachable, the
+  runtime fails to start, it doesn't fall back to another implementation. For example, `edc.feature.nats.auth=nkey`
+  requires `edc.nats.auth.nkey.seed.path`.
+- `edc.feature.statemachine` defaults to `polling`. A runtime that only contains the task-based state machines, such as
+  one built from `controlplane-virtual-base-bom`, must set `edc.feature.statemachine=task`: without it, the runtime
+  starts, but no negotiation or transfer process progresses.
+- with `edc.feature.persistence=postgres` and the poll-based state machines, the SQL task store is loaded but unused.
+- the OpenTelemetry monitor (`otel-monitor`) is not bound to a feature: it emits nothing unless an OpenTelemetry SDK or
+  the OpenTelemetry Java agent is present.
+
+To check which extensions were skipped, enable `DEBUG` logging: the runtime logs the value of every feature key and the
+extensions it did not load because of it.
 
 ## Using the Basic Template Repository to Create Distributions
 

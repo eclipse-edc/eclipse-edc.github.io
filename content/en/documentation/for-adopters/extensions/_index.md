@@ -490,7 +490,7 @@ Extensions should use the `EdcHttpClient` to make remote `HTTP/S` calls. The cli
 
 ### Secrets Handling and the Vault
 
-All secrets should be stored in the `Vault`. EDC supports several implementations, including one backed by [Hashicorp Vault](https://www.vaultproject.io/).
+All secrets should be stored in the `Vault`. EDC supports several implementations, including one backed by [Hashicorp Vault](https://www.vaultproject.io/). The HashiCorp Vault extensions are only loaded with `edc.feature.vault=hashicorp` (see [Selecting features through configuration](../distributions-deployment-operations/_index.md#selecting-features-through-configuration)); without it, the runtime uses the in-memory vault, which is not meant for production.
 
 ### Documenting Extensions
 
