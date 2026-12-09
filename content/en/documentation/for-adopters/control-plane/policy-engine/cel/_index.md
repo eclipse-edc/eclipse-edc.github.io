@@ -13,6 +13,7 @@ weight: 20
   * [Managing expressions with the Management API](#managing-expressions-with-the-management-api)
     * [Creating an expression](#creating-an-expression)
     * [Testing an expression](#testing-an-expression)
+  * [Loading expressions from configuration](#loading-expressions-from-configuration)
   * [The evaluation context](#the-evaluation-context)
   * [Extension libraries](#extension-libraries)
   * [Verifiable Credential helper functions](#verifiable-credential-helper-functions)
@@ -185,6 +186,44 @@ an `error` if the expression failed to compile or evaluate):
   }
 }
 ```
+
+## Loading expressions from configuration
+
+CEL expressions are global to the runtime: they are not bound to a participant context. They can therefore also be
+declared in the configuration, e.g. to ship the policy expressions of a
+[dataspace profile](../../dataspace-profiles/_index.md) together with the rest of its configuration, without a seed
+step through the Management API. Each expression is declared under `edc.policy.cel.expressions.<alias>.*`, where the
+alias only groups the settings of one expression:
+
+```properties
+edc.policy.cel.expressions.membership.id=membership-active
+edc.policy.cel.expressions.membership.left.operand=https://w3id.org/example/credentials/MembershipCredential
+edc.policy.cel.expressions.membership.expression=ctx.agent.claims.vc.valid().withType('MembershipCredential').hasClaim('status', 'active')
+edc.policy.cel.expressions.membership.description=Requires a valid MembershipCredential whose subject status is active
+edc.policy.cel.expressions.membership.scopes=catalog,contract.negotiation,transfer.process
+```
+
+| Setting                 | Required | Description                                                                          |
+|-------------------------|----------|--------------------------------------------------------------------------------------|
+| `id`                    | yes      | The id of the expression                                                             |
+| `left.operand`          | yes      | The left operand the expression is bound to                                          |
+| `expression`            | yes      | The CEL expression                                                                   |
+| `description`           | yes      | A description of the expression                                                      |
+| `scopes`                | no       | Comma-separated [scopes](#scopes); all scopes if not set                             |
+| `actions`               | no       | Comma-separated [actions](#binding-by-action) the expression is also bound to        |
+| `supported.operators`   | no       | Comma-separated [operators](#restricting-by-operator), e.g. `EQ,IS_ANY_OF`; all if not set |
+
+The configured expressions are loaded at start-up:
+
+- an expression whose id does not exist yet is created, and one whose stored definition differs from the configured
+  one is updated. An unchanged expression is not written again, so several replicas can start with the same
+  configuration;
+- expressions are validated like the ones created through the Management API: one that does not compile, or that
+  declares an unknown operator, makes the start-up fail;
+- expressions with other ids, e.g. created through the Management API, are left untouched. Removing an expression from
+  the configuration does not delete it: delete it through the Management API;
+- an expression loaded from configuration can still be changed through the Management API, but the configured
+  definition is applied again at the next start-up.
 
 ## The evaluation context
 
@@ -406,11 +445,11 @@ requested, when a contract is negotiated, and when a transfer starts.
 
 ## Configuration
 
-CEL adds a single configuration setting, and only when the SQL store is used:
-
-| Setting                          | Default   | Description                                    |
-|----------------------------------|-----------|------------------------------------------------|
-| `edc.sql.store.cel.datasource`   | `default` | The datasource used by the SQL expression store |
+| Setting                                 | Default   | Description                                                                         |
+|-----------------------------------------|-----------|-------------------------------------------------------------------------------------|
+| `edc.policy.cel.cache.ttl.ms`           | `5000`    | How long the registered expressions are kept in memory, see [Tuning](../../../tuning/_index.md#policy-evaluation) |
+| `edc.policy.cel.expressions.<alias>.*`  |           | Expressions loaded at start-up, see [Loading expressions from configuration](#loading-expressions-from-configuration) |
+| `edc.sql.store.cel.datasource`          | `default` | The datasource used by the SQL expression store, when the SQL store is used          |
 
 ## Partners
 

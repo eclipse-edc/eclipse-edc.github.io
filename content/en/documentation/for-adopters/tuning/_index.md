@@ -298,9 +298,9 @@ throughput with tracing disabled, or sampled, and account for its cost when sizi
 Policies can use CEL expressions, which are registered in a store. A runtime keeps the registered expressions in memory
 and compiles each one once:
 
-| Setting                                   | Default | Description                                                          |
-|-------------------------------------------|---------|----------------------------------------------------------------------|
-| `edc.policy.cel.expressions.cache.ttl.ms` | `5000`  | how long the registered expressions are kept before being read again |
+| Setting                       | Default | Description                                                          |
+|-------------------------------|---------|----------------------------------------------------------------------|
+| `edc.policy.cel.cache.ttl.ms` | `5000`  | how long the registered expressions are kept before being read again |
 
 Expressions created, updated or deleted through the same runtime apply immediately; changes made through another
 replica apply within the TTL. `0` reads the expressions from the store on every policy evaluation, which is costly for
