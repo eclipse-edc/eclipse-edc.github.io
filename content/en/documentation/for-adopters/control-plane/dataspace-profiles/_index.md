@@ -13,6 +13,7 @@ weight: 20
   * [Associating a profile with a participant context](#associating-a-profile-with-a-participant-context)
     * [Enabling all profiles](#enabling-all-profiles)
   * [Configuring DCP scopes](#configuring-dcp-scopes)
+    * [Both sides use the same scopes](#both-sides-use-the-same-scopes)
     * [With the Management API](#with-the-management-api-1)
     * [With configuration](#with-configuration-1)
   * [Caching JSON-LD contexts](#caching-json-ld-contexts)
@@ -232,15 +233,39 @@ requests the credentials a given dataspace needs.
 
 Two categories exist:
 
-- `DEFAULT` — requested on every DCP handshake under the profile.
-- `POLICY` — requested only when a constraint whose left operand matches the scope's prefix mapping appears in
-  the policy being evaluated.
+- `DEFAULT` — requested on every DSP message under the profile: catalog, negotiation and transfer.
+- `POLICY` — requested only on contract request messages, against the policy of the offer, and on transfer request
+  messages, against the policy of the agreement, when one of its constraints has a left operand that starts with the
+  scope's prefix mapping.
+
+`POLICY` scopes are never requested on catalog and dataset requests, which carry no policy yet, nor on the other
+negotiation and transfer messages: offers, agreements, verifications, negotiation events, and the start,
+completion, suspension and termination of a transfer. On those messages, only the `DEFAULT` scopes are requested.
 
 The counterparty's wallet resolves a scope to the credentials it presents. When participants hold credentials of
 several dataspaces, the scopes of a profile have to select only that dataspace's credentials, e.g. by qualifying the
 credential type with the dataspace's JSON-LD context. See
 [Serving several dataspaces](../../identity-hub/_index.md#serving-several-dataspaces) for how Identity Hub resolves
 scopes.
+
+### Both sides use the same scopes
+
+Scopes are evaluated on both ends of a message:
+
+1. The sender extracts the scopes for the message and puts them in its self-issued token. This grants the receiver
+   access to those credentials in the sender's wallet.
+2. The receiver extracts the scopes for the same message again, from its own configuration, and requests exactly
+   those credentials from the sender's wallet.
+3. The sender's wallet refuses any scope the token did not grant, and the message is rejected.
+
+All participants of a dataspace must therefore declare the same `DEFAULT` scopes and the same `POLICY` prefix
+mappings, which is why scopes belong to the dataspace profile. In practice:
+
+- A credential read by a catalog access policy, or by a policy evaluated on a message other than a contract request
+  or a transfer request, must be a `DEFAULT` scope.
+- A credential declared as `POLICY` scope by one participant and as `DEFAULT` scope by another breaks the messages
+  on which only `DEFAULT` scopes are requested: for example, the receiver of an agreement requests a credential the
+  provider did not grant. Declare it the same way on both sides.
 
 ### With the Management API
 
