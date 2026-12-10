@@ -241,6 +241,11 @@ Expressions are evaluated against a set of bound variables. What is available de
 `this.rightOperand` is the value declared on the policy constraint, so an expression can compare against it
 rather than hard-coding a value.
 
+For the set-based operators `isAnyOf`, `isAllOf`, `isNoneOf` and `isPartOf` (and the deprecated `IN`),
+`this.rightOperand` is always a list, also when the constraint has a single value: `"eu"` and `["eu"]` are both bound
+as `['eu']`. For all other operators it is the value as declared, so a single value is a scalar and several values
+are a list.
+
 The constraint operator is available in two forms. `this.operator` holds the operator name (`EQ`, `IS_PART_OF`, …).
 `this.odrlOperator` holds the ODRL term without the namespace (`eq`, `isPartOf`, …), matching what policy authors
 write, and reports both `IN` and `IS_PART_OF` as `isPartOf`. A single expression can branch on it:
@@ -276,7 +281,7 @@ handling.
 
 ### `strings`
 
-A right operand given as a comma-separated list, e.g. `"gold, silver"`:
+A right operand given as a single comma-separated string with `eq`, e.g. `"gold, silver"`:
 
 ```
 this.rightOperand.split(',').exists(l, l.trim() == ctx.agent.claims.vc.withType('MembershipCredential').claim('level'))
@@ -305,7 +310,7 @@ cel.bind(membership, ctx.agent.claims.vc.valid().withType('MembershipCredential'
 
 ### `sets`
 
-The `sets` functions fit the ODRL `isAnyOf`, `isAllOf` and `isNoneOf` operators, whose right operand is a list:
+The `sets` functions fit the ODRL `isAnyOf`, `isAllOf` and `isNoneOf` operators, whose right operand is always a list:
 
 ```
 sets.intersects(ctx.agent.claims.vc.withType('MembershipCredential').claims('role'), this.rightOperand)
@@ -313,12 +318,11 @@ sets.intersects(ctx.agent.claims.vc.withType('MembershipCredential').claims('rol
 
 ### All together
 
-One expression that supports both `isAnyOf` and `isAllOf` with a comma-separated right operand:
+One expression that supports both `isAnyOf` and `isAllOf`:
 
 ```
 cel.bind(roles, ctx.agent.claims.vc.valid().withType('MembershipCredential').claims('role'),
-  cel.bind(wanted, this.rightOperand.split(',').map(r, r.trim()),
-    this.odrlOperator == 'isAllOf' ? sets.contains(roles, wanted) : sets.intersects(roles, wanted)))
+  this.odrlOperator == 'isAllOf' ? sets.contains(roles, this.rightOperand) : sets.intersects(roles, this.rightOperand))
 ```
 
 ## Verifiable Credential helper functions
