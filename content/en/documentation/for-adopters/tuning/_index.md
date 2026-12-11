@@ -293,6 +293,14 @@ several cores in a load test, and latencies under overload were 3 to 5 times hig
 throughput with tracing disabled, or sampled, and account for its cost when sizing.
 {{% /alert %}}
 
+## Incoming request size
+
+The runtime does not limit the size of the requests it receives: it reads and parses the whole body of a request, and
+expands it as JSON-LD, before handling it. Limit the request body size where the runtime is exposed, e.g. on the ingress
+or the API gateway, for the protocol and the management endpoints. Protocol messages are a few kilobytes, so the default
+of the NGINX ingress controller (`nginx.ingress.kubernetes.io/proxy-body-size`, 1 MB) leaves plenty of room for them.
+The management endpoints may need a higher limit if they receive large requests, e.g. big policies or batches.
+
 ## Policy evaluation
 
 Policies can use CEL expressions, which are registered in a store. A runtime keeps the registered expressions in memory
