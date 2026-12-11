@@ -76,6 +76,11 @@ node's catalog) and pages of a catalog beyond `edc.catalog.cache.crawl.pages.max
 what it fetched, and a warning names the node and the limit. A linked catalog served at the address of a catalog that
 contains it is not requested again.
 
+A crawl of a node that takes longer than `edc.catalog.cache.crawl.timeout.seconds` fails: it is not retried, and the
+node is crawled again at the next run. A node that is still being crawled when the next run starts is not crawled again
+in that run, and its entry can be missing from the cache until its crawl completes: set
+`edc.catalog.cache.execution.period.seconds` above the time the crawl of a node takes.
+
 | Setting | Default | Description |
 |---|---|---|
 | `edc.catalog.cache.execution.enabled` | `true` | whether the crawlers run |
@@ -87,6 +92,7 @@ contains it is not requested again.
 | `edc.catalog.cache.crawl.depth.max` | `2` | levels of linked catalogs requested |
 | `edc.catalog.cache.crawl.catalogs.max` | `100` | catalogs requested per node, the node's catalog included |
 | `edc.catalog.cache.crawl.pages.max` | `1000` | pages requested per catalog |
+| `edc.catalog.cache.crawl.timeout.seconds` | `600` | maximum time of the crawl of a node |
 | `edc.sql.store.federatedcatalog.datasource` | `default` | datasource of the catalog cache |
 | `edc.sql.store.targetnodedirectory.datasource` | `default` | datasource of the target nodes |
 
