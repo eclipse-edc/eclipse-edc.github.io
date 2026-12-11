@@ -70,6 +70,12 @@ Pagination](../control-plane/_index.md#catalog-pagination)), and request pages o
 that don't send them. A node that can't be reached is retried, then left out until the next run; its previous entry is
 removed at the start of the next run.
 
+The linked catalogs are requested one after the other, and the crawl of a node is limited: linked catalogs nested deeper
+than `edc.catalog.cache.crawl.depth.max` levels, catalogs beyond `edc.catalog.cache.crawl.catalogs.max` (counting the
+node's catalog) and pages of a catalog beyond `edc.catalog.cache.crawl.pages.max` are not requested. The crawl keeps
+what it fetched, and a warning names the node and the limit. A linked catalog served at the address of a catalog that
+contains it is not requested again.
+
 | Setting | Default | Description |
 |---|---|---|
 | `edc.catalog.cache.execution.enabled` | `true` | whether the crawlers run |
@@ -78,6 +84,9 @@ removed at the start of the next run.
 | `edc.catalog.cache.partition.num.crawlers` | `2` | number of crawlers running in parallel |
 | `edc.catalog.cache.retry.retries.max` | `5` | attempts per node and crawl |
 | `edc.catalog.cache.retry.delay.seconds` | `10` | delay between two attempts |
+| `edc.catalog.cache.crawl.depth.max` | `2` | levels of linked catalogs requested |
+| `edc.catalog.cache.crawl.catalogs.max` | `100` | catalogs requested per node, the node's catalog included |
+| `edc.catalog.cache.crawl.pages.max` | `1000` | pages requested per catalog |
 | `edc.sql.store.federatedcatalog.datasource` | `default` | datasource of the catalog cache |
 | `edc.sql.store.targetnodedirectory.datasource` | `default` | datasource of the target nodes |
 
