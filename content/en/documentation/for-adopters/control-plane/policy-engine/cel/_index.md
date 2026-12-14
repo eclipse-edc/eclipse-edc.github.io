@@ -266,6 +266,9 @@ _In CEL, reading a map key that is absent aborts evaluation with an error — it
 raw map access with the `has()` macro, or prefer the Verifiable Credential helper functions below, which are
 written to return "no match" instead of erroring on missing data._
 
+A constraint whose expression can't be evaluated denies: it is not satisfied in a permission or a duty, and it is
+satisfied in a prohibition, which then applies. The evaluation error is reported as a problem of the policy context.
+
 ## Extension libraries
 
 On top of the standard CEL functions and macros, three of the
