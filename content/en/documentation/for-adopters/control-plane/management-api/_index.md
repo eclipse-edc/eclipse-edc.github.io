@@ -79,9 +79,12 @@ authorization server, e.g. Keycloak, and validates them against the server's key
 |---|---|
 | `edc.iam.oauth2.jwks.url` | URL of the JWKS of the authorization server (required) |
 | `edc.iam.oauth2.issuer` | expected `iss` claim |
+| `edc.iam.oauth2.audience` | audience the `aud` claim must contain; if not set, the audience isn't checked and a warning is logged |
 | `edc.iam.oauth2.jwks.cache.validity` | how long the JWKS is cached, in ms (default 5 minutes) |
 
-The token's `exp` and `nbf` claims are checked, and two claims identify the caller:
+The token's `exp` and `nbf` claims are checked, as is its `aud` claim when `edc.iam.oauth2.audience` is set. Set it
+when the authorization server also issues tokens for other services, so that only the tokens meant for the
+Management API are accepted. Two claims identify the caller:
 
 - `sub`: the participant context the caller acts for. It must be an existing participant context that is not
   `DEACTIVATED`, unless the token has the admin scope;
