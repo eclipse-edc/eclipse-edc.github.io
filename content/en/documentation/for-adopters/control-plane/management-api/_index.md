@@ -70,6 +70,10 @@ in the configuration instead, which is only acceptable for tests. With `web.http
 calls are authenticated with tokens of a third-party identity provider instead, validated against the keys at
 `web.http.management.auth.dac.key.url` (and the audience `web.http.management.auth.audience`, if set).
 
+Without `web.http.management.auth.type`, the Management API of a single participant runtime accepts every request, and
+a warning is logged at start-up. Configure an authentication type, or make sure that only trusted clients can reach
+the Management API port.
+
 ### OAuth2 tokens (v5)
 
 A multi-participant runtime authenticates Management API calls with OAuth2 bearer tokens (JWTs) issued by an
