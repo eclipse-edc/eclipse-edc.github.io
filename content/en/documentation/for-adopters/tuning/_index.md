@@ -19,6 +19,7 @@ weight: 80
     * [Credential service](#credential-service)
     * [Finding the limit](#finding-the-limit)
   * [Policy evaluation](#policy-evaluation)
+  * [JSON (de)serialization](#json-deserialization)
   * [JVM memory](#jvm-memory)
 <!-- TOC -->
 
@@ -283,6 +284,9 @@ When throughput stops growing with the load while the CPU still has room, one of
   `DefaultCredentialServiceClient.sendRequest`; the cause is on the credential service, e.g. its request threads
   waiting in `CommonsConnectionPool.getConnection` (pool too small) or in `DriverManagerConnectionFactory.create`
   (connections reopened, `max-idle` too low).
+- **JSON buffer pool:** the CPU grows with the load but the throughput does not, and profiles or thread dumps show
+  threads in `ConcurrentLinkedDeque` methods called from Jackson's `RecyclerPool`: see
+  [JSON (de)serialization](#json-deserialization).
 
 If the CPU is used up instead, add replicas, each with CPU of its own: replicas that share the same cores with each
 other and with the database only add threads competing for them.
@@ -316,6 +320,33 @@ a catalog with many offers: every offer's policy is evaluated.
 
 _tuning suggestion:_ keep the default, or raise it when expressions rarely change and every policy evaluation counts.
 Lower it only if the other replicas must see changes sooner.
+
+## JSON (de)serialization
+
+The runtime reads and writes JSON through Jackson, e.g. the SQL stores (de)serialize the JSON columns of every row they
+read. Each parser and generator takes its buffers from a pool:
+
+| Setting                  | Default   | Description                                                                 |
+|--------------------------|-----------|-----------------------------------------------------------------------------|
+| `edc.json.recycler.pool` | `default` | how the buffers of the JSON parsers and generators are recycled (see below) |
+
+- `default`: Jackson's default pool, a queue shared by all the threads.
+- `hybrid`: one set of buffers per platform thread, and a shared pool split in stripes for virtual threads.
+
+The shared queue becomes a point of contention when many threads (de)serialize at once. A catalog request reads the
+policies of all the contract definitions, e.g. about 70,000 JSON values for 10,000 policies. In a load test with
+`hybrid` against `default`:
+
+| Concurrent catalog requests | Requests/s, `default` → `hybrid` | p50 latency, `default` → `hybrid` |
+|-----------------------------|----------------------------------|-----------------------------------|
+| 10                          | 23.4 → 26.8                      | 420 → 362 ms                      |
+| 20                          | 22.7 → 31.3                      | 883 → 612 ms                      |
+
+At 20 concurrent requests, `hybrid` used about 30% less CPU per request. Contract negotiations and transfer processes,
+which (de)serialize much less at once, were not affected.
+
+_tuning suggestion:_ use `hybrid` when the runtime serves concurrent catalog requests over many offers, or when the
+CPU grows with the load while the throughput doesn't.
 
 ## JVM memory
 
