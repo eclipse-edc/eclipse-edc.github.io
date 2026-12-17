@@ -11,23 +11,36 @@ We are happy to announce **Eclipse Dataspace Components 1.0.0**, the first major
 the [path to Version 1]({{< ref "/blog/20260306-version-1-release" >}}) announced earlier this year, and the
 [1.0.0 release candidates]({{< ref "/blog/20260907-version-1-rc1-release" >}}).
 
-This release covers the three core repositories:
-
-- **Runtime-Metamodel**: the runtime metamodel, the boot system and the build and autodoc plugins
-- **Connector**: the control plane, the federated catalog and their extensions
-- **IdentityHub**: IdentityHub and IssuerService
-
 As announced, 1.0.0 is **not a Long-Term Support release**. It follows the same release and
 [deprecation policy](https://github.com/eclipse-edc/docs/tree/main/developer/decision-records/2024-05-27-maturity-levels-deprecation-policy)
 as every other version. Starting with 1.0.0, the project provides an upgrade path for the database schema
 (see [Database migrations](#versioned-database-migrations)).
 
 <!-- TOC -->
-* [Highlights](#highlights)
-* [Major changes](#major-changes)
-* [New features](#new-features)
-* [Removals](#removals)
-* [Migration guide](#migration-guide)
+  * [Highlights](#highlights)
+  * [Major changes](#major-changes)
+    * [Consolidated SPI and library modules](#consolidated-spi-and-library-modules)
+    * [Boot system moved to Runtime-Metamodel](#boot-system-moved-to-runtime-metamodel)
+    * [Configuration-driven features](#configuration-driven-features)
+    * [Versioned database migrations](#versioned-database-migrations)
+    * [Docker images](#docker-images)
+    * [Multi-participant control plane](#multi-participant-control-plane)
+    * [Robust state machines](#robust-state-machines)
+    * [Jackson 3](#jackson-3)
+  * [New features](#new-features)
+    * [Connector](#connector)
+    * [IdentityHub and IssuerService](#identityhub-and-issuerservice)
+    * [Security hardening](#security-hardening)
+  * [Removals](#removals)
+    * [Renamed settings and APIs](#renamed-settings-and-apis)
+  * [Migration guide](#migration-guide)
+    * [1. Update the build](#1-update-the-build)
+    * [2. Select features in the configuration](#2-select-features-in-the-configuration)
+    * [3. Migrate the database](#3-migrate-the-database)
+    * [4. Update API clients](#4-update-api-clients)
+    * [5. Update the data plane integration](#5-update-the-data-plane-integration)
+    * [6. Review renamed and removed settings](#6-review-renamed-and-removed-settings)
+  * [Thank you](#thank-you)
 <!-- TOC -->
 
 ---
@@ -69,12 +82,6 @@ module consolidation):
 
 The `dataspace-protocol-spi` has been inlined into `control-plane-spi`, and the data-plane SPIs have been removed
 entirely.
-
-### Boot system moved to Runtime-Metamodel
-
-The `boot`, `runtime-spi` and `junit-base` modules have moved from the Connector to the **Runtime-Metamodel**
-repository. The autodoc Gradle plugin and annotation processor have moved there too, from the former GradlePlugins
-repository. Maven coordinates stay under `org.eclipse.edc`. Only the repository that builds them has changed.
 
 ### Configuration-driven features
 
@@ -323,8 +330,7 @@ have a `profile` column instead of `format`.
 
 ### 5. Update the data plane integration
 
-Data planes have to implement Data Plane Signaling. Register them with an authorization profile, and use `profiles`
-instead of `transferTypes` in the registration. Follow the
+Data planes have to implement Data Plane Signaling. Register them with an authorization profile. Follow the
 [data plane migration guide]({{< ref "/blog/20260519-data-plane-migration" >}}).
 
 ### 6. Review renamed and removed settings
