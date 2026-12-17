@@ -44,8 +44,9 @@ on the classpath, e.g. in the `controlplane-all-in-one` distribution, they are s
    terminates the negotiation or transfer process.
 
 Because the task is published before the transaction commits, a subscriber may receive it before the task is visible in
-the store: it is then delivered again, up to `max-retries` times. A task whose entity changed in the meantime is
-skipped.
+the store. It is then delivered again after a short delay (`notfound.retry.delay.ms`, doubled at every delivery), up to
+`max-retries` times, and these retries are logged at debug level. A task still not found after the last delivery is
+dropped with a severe log. A task whose entity changed in the meantime is skipped.
 
 ## Assembling the runtime
 
@@ -140,7 +141,8 @@ given for `cn` / `tp`.
 | `edc.nats.{cn,tp}.subscriber.prefetch` | `10` | tasks fetched in advance by a replica |
 | `edc.nats.{cn,tp}.subscriber.batch-size` | `100` | maximum tasks per fetch |
 | `edc.nats.{cn,tp}.subscriber.max-wait` | `100` | maximum wait of a fetch, in ms |
-| `edc.nats.{cn,tp}.subscriber.max-retries` | `3` | deliveries of a task that is not visible in the store yet |
+| `edc.nats.{cn,tp}.subscriber.max-retries` | `7` | deliveries of a task that is not visible in the store yet |
+| `edc.nats.{cn,tp}.subscriber.notfound.retry.delay.ms` | `100` | delay before a task that is not visible in the store yet is delivered again, doubled at every delivery |
 | `edc.nats.auth.nkey.seed.path` | | file holding the NKey seed |
 | `edc.sql.store.tasks.datasource` | `default` | datasource of the SQL task store |
 

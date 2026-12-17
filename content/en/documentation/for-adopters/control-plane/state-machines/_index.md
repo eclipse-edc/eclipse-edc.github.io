@@ -79,9 +79,10 @@ How the task-based state machines work and how to set them up is described in
 [Task-based State Machines](../task-based-state-machines/_index.md); their tuning in
 [Tuning](../../tuning/_index.md#task-based-state-machine-nats).
 
-- **Lost tasks.** A task is published before its transaction commits. A replica that does not see it yet retries with
-  a growing delay and drops the message after `edc.nats.*.subscriber.max-retries` deliveries, so a commit slower than
-  that window loses the message. A task whose handling keeps failing is terminated after the retry limit, with a
+- **Lost tasks.** A task is published before its transaction commits. A replica that does not see it yet retries after
+  `edc.nats.*.subscriber.notfound.retry.delay.ms`, doubled at every delivery, and drops the message after
+  `edc.nats.*.subscriber.max-retries` deliveries (about 6 seconds with the defaults), so a commit slower than that
+  window loses the message. A task whose handling keeps failing is terminated after the retry limit, with a
   severe log. In both cases, and if messages are lost on the NATS side (e.g. a purged stream), the task stays in the
   task store, but nothing publishes it again.
 - **Transaction scope.** The handling of a task runs in a database transaction that holds a connection while the
