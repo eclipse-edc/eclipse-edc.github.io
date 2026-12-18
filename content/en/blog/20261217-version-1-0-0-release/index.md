@@ -324,7 +324,9 @@ have a `profile` column instead of `format`.
   [Management API upcoming versions]({{< ref "/blog/20260217-management-api-upcoming-versions" >}}).
 - Move Identity API clients from `/v1beta` to `/v1`.
 - Give IssuerService credential definitions a DCP `profile` instead of a `format`.
-- `QuerySpec` has no default limit any more. Set a limit explicitly where you rely on paging.
+- A `QuerySpec` built in code without a limit is now unlimited; it used to be capped at 50. Use `QuerySpec.firstPage()`
+  or `QuerySpec.Builder.defaultPageSize()` where you want a page of the default size. API requests without a limit are 
+  not affected and still return 50 results.
 - Expect `409 Conflict` on concurrent updates of negotiations and transfer processes, and `503` for transient DSP
   conditions. Clients should retry in both cases.
 
